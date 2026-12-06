@@ -11,7 +11,7 @@ projects/fbrowse/
   Makefile            both variants
   main.c              start, main loop, end with the load command, FBD: ENTER, `+ - /` on directories, F6 filter
   pane.c/.h           pane model: device, list, cursor, marks, FBD: S3 directories (MEP)
-  view.c/.h           output: split view, zoom level 1, menu line, dialogs
+  view.c/.h           output: split view, zoom view, menu line, dialogs
   menu.c/.h           function key tables per state
   ops.c/.h            copy, delete, rename, load, dialogs
   FB.BIN  FBD.BIN
@@ -93,7 +93,7 @@ test/
   test_start.py               start layouts
   test_navigation.py          scrolling, header and menu line (UP/DN, RCL), pane switch, DEV, BREAK
   test_marks.py               SPACE, ALL
-  test_zoom.py                zoom level 1 (MODE)
+  test_zoom.py                zoom view (MODE)
   test_delete_rename.py       DEL, REN
   test_copy.py                CPY
   test_dirs.py                S3 directories (FBD)

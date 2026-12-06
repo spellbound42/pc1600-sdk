@@ -1,4 +1,4 @@
-"""Zoom level 1: MODE switches between the split view and the active pane over the full width."""
+"""Zoom view: MODE switches between the split view and the active pane over the full width."""
 
 import pytest
 

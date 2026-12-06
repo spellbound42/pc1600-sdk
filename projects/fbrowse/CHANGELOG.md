@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Jump by letter: a letter or digit key moves the cursor to the next entry starting with it.
+- Manuals in English and German updated.
+
 ## 1.0.0
 
 First release.

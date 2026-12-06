@@ -12,7 +12,7 @@ Built on the SDK only, as its sample application.
 ## Constraints
 
 - C1: LCD with 4 lines of 26 characters (156 × 32 dots).
-- C2: Keyboard with the function keys F1–F6, cursor keys, SPACE, ENTER, BREAK, RCL, UP/DN, `/ + - *`.
+- C2: Keyboard with the function keys F1–F6, cursor keys, SPACE, ENTER, BREAK, RCL, UP/DN, `/ + - *`, letters and digits.
 - C3: The PC-1600 knows file names in 8.3 format only and has no notion of directories.
 - C4: All file access goes through the standard IOCS file routine `FILE` (`&01DE`), for every
   device in scope.
@@ -46,10 +46,9 @@ Out of scope: `S1:`, `COM`, `CAS`.
 | ID | Requirement |
 |----|-------------|
 | V1 | Split view: both panes side by side, one of them active. Each pane shows its device and the file names |
-| V2 | Zoom level 1: one pane over the full width, the other hidden. Name plus file size. MODE switches between split view and zoom level 1 |
-| V3 | Zoom level 2: details of one file: size, type, date and time, protect attribute. Type: BASIC ASCII, BASIC tokenized, binary, text. For binaries also load address, bank and autostart |
+| V2 | Zoom view: one pane over the full width, the other hidden. Name plus file size. MODE switches between split view and zoom view |
 | V4 | A bottom line shows the current meaning of the function keys (menu line), visually set apart from the file list. RCL hides and shows it, it is on at the start. A dialog always shows it |
-| V5 | A header line shows the device, the number of files and in zoom level 1 the free space. The UP/DN key hides and shows it, it is on at the start |
+| V5 | A header line shows the device, the number of files and in the zoom view the free space. The UP/DN key hides and shows it, it is on at the start |
 | V6 | Lists longer than the screen can be scrolled |
 | V7 | Start: split view, left pane S2 and active. Right pane: the first present device of S3, X, else empty |
 
@@ -62,6 +61,7 @@ Out of scope: `S1:`, `COM`, `CAS`.
 | O3 | Choose the device of each pane, or leave the pane empty. The two panes never show the same device |
 | O4 | Mark and unmark files, one by one |
 | O5 | Leave the program cleanly back to BASIC with BREAK |
+| O6 | Jump with a letter or digit key to the next entry of the active pane whose name starts with it |
 
 ### Operations
 
@@ -105,8 +105,9 @@ Out of scope: `S1:`, `COM`, `CAS`.
 | ID | Topic | Decision |
 |----|-------|----------|
 | Q2 | Copy within the same device | Not offered: the panes show different devices (O3), no directory shared by two panes (C6) |
-| Q15 | Keys for views and directories | Display keys switch the display: MODE view (split, zoom level 1), UP/DN header line, RCL menu line. ENTER or `+` goes into a directory, `-` goes up, `/` to the root. F6 is `FLT` in `FBD.BIN` (E3), in a dialog `ESC`. ENTER on a file loads it (E2). The menu line does not depend on the row under the cursor |
+| Q15 | Keys for views and directories | Display keys switch the display: MODE view (split, zoom), UP/DN header line, RCL menu line. ENTER or `+` goes into a directory, `-` goes up, `/` to the root. F6 is `FLT` in `FBD.BIN` (E3), in a dialog `ESC`. ENTER on a file loads it (E2). The menu line does not depend on the row under the cursor |
 | Q16 | Operations on directories | Directories cannot be marked, `ALL` marks files only. `CPY`, `DEL`, `REN` without marks on a directory do nothing |
 | Q19 | Load (E2) | `LOAD` or `BLOAD` by the extension, not by the file header: `.BAS`, `.BIN` only, `BLOAD` rejects a file without a binary header (ERROR 157 in the emulator) |
 | Q20 | Keys `/ + - *` | Second keys for directory functions (E5) and refresh (E6), not shown in the menu line, described in the manuals. `*` in both variants |
 | Q21 | Filter (E3) | F6 `FLT`, input as for REN, starting with the current mask. CP/M syntax as `FILES`: `*` fills the rest of its part with `?`, no `*` inside a part; without a dot any extension (`TEST*` is `TEST*.*`). Empty = no filter. Checked while reading, not by `SEARCH FIRST/NEXT`, so the subdirectories stay and all devices behave the same. Stays on a change of directory, `DEV` clears it. Marks are lost, `ALL` marks the filtered files |
+| Q22 | Jump by letter (O6) | `A`–`Z` and `0`–`9`, other keys as before. SML has no effect in FB, the keys give upper case. Searches from the row after the cursor to the end, then from row 1, so each further press reaches the next match. Subdirectories count. Only the entries shown, so an active filter limits it. No match: the cursor stays, a beep. Marks unchanged. Not in a dialog or the name input. Both variants, not shown in the menu line, described in the manuals |

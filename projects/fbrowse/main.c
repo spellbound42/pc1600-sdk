@@ -16,7 +16,7 @@
 static Pane     panes[2];
 static CHAR     loadCommand[OPS_LOAD_SIZE];     // for BASIC after the end, empty = none
 static UCHAR    active;
-static BOOL     zoom;           // zoom level 1 of the active pane
+static BOOL     zoom;           // zoom view of the active pane
 
 
 // Right pane at start: the first present device of S3, X, else none.
@@ -77,6 +77,24 @@ static void moveCursor(Pane *aPane, BOOL aDown) {
         aPane->cursor--;
     }
     showCursor(aPane);
+}
+
+
+// A letter or digit: the cursor goes to the next entry whose name starts with it, from the row
+// after the cursor round to the cursor row. No match: a short beep of about 1.2 kHz and 50 ms.
+static void jumpTo(Pane *aPane, CHAR aKey) {
+    UCHAR   row = aPane->cursor;
+    UCHAR   n;
+
+    for (n = aPane->count; n; n--) {
+        row = row < aPane->count ? row + 1 : 1;
+        if (paneEntry(aPane, row)->name[0] == aKey) {
+            aPane->cursor = row;
+            showCursor(aPane);
+            return;
+        }
+    }
+    SOUT(40, 60);
 }
 
 
@@ -149,7 +167,7 @@ void main(void) {
 
     for (;;) {
         if (zoom) {
-            viewDrawZoom1(&panes[active], menuBrowse);
+            viewDrawZoom(&panes[active], menuBrowse);
         } else {
             viewDrawSplit(&panes[0], &panes[1], active, menuBrowse);
         }
@@ -169,7 +187,7 @@ void main(void) {
             }
             break;
         case KEY_MODE:
-            zoom = !zoom;           // split view, zoom level 1
+            zoom = !zoom;           // split view, zoom view
             break;
         case KEY_SPACE:
             toggleMark(&panes[active]);
@@ -233,6 +251,11 @@ void main(void) {
         showCursors:
             showCursor(&panes[0]);
             showCursor(&panes[1]);
+            break;
+        default:
+            if ((key >= 'A' && key <= 'Z') || (key >= '0' && key <= '9')) {
+                jumpTo(&panes[active], key);
+            }
             break;
         }
     }

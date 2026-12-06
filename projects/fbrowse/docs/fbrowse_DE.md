@@ -50,6 +50,7 @@ den Pfad.
 | Aufgabe | So geht es |
 |---------|------------|
 | In der Liste bewegen | Auf, ab |
+| Zu einem Namen springen | Ein Buchstabe oder eine Ziffer: Der Cursor springt zum nächsten Eintrag, der damit beginnt. Erneutes Drücken springt zum nächsten Treffer, nach dem letzten wieder zum ersten. Kein Treffer: ein Piepton |
 | Fenster wechseln | Links, rechts (geteilte Ansicht) |
 | Gerät wählen | F4 `DEV`: S2, S3, X oder keines, der Reihe nach. Nur vorhandene Geräte, nicht das des anderen Fensters |
 | Dateien markieren | SPACE markiert die Datei unter dem Cursor oder hebt die Markierung auf und geht eine Zeile weiter. F5 `ALL` markiert alle Dateien oder hebt alle Markierungen auf, wenn alle markiert sind |
@@ -94,6 +95,7 @@ angezeigte Verzeichnis bleibt nach dem Ende das aktuelle.
 | `-` | `FBD.BIN`, S3: eine Ebene nach oben |
 | `/` | `FBD.BIN`, S3: ins Root |
 | `*` | S3, X: Liste neu einlesen. Bei `FBD.BIN` auf S3: das Root, wenn das Verzeichnis weg ist |
+| A–Z, 0–9 | Cursor zum nächsten Eintrag, der mit dem Zeichen beginnt |
 | BREAK | FB beenden. Während eines Kopiervorgangs: Kopieren abbrechen |
 | BS, CL | Namenseingabe, Filter: ein Zeichen löschen, das Feld leeren |
 

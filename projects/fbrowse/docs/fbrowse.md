@@ -49,6 +49,7 @@ MODE switches to the zoom view: the active pane over the full width, with the si
 | Task | How |
 |------|-----|
 | Move in the list | Up, down |
+| Jump to a name | A letter or digit: the cursor jumps to the next entry starting with it. Press it again for the next match, after the last one it starts again with the first. No match: a beep |
 | Switch the pane | Left, right (split view) |
 | Choose a device | F4 `DEV`: S2, S3, X or none, in turn. Only devices that are present, and not the one of the other pane |
 | Mark files | SPACE marks or unmarks the file under the cursor and moves down. F5 `ALL` marks all files, or unmarks them if all are marked |
@@ -93,6 +94,7 @@ the current one after the end.
 | `-` | `FBD.BIN`, S3: go up one level |
 | `/` | `FBD.BIN`, S3: go to the root |
 | `*` | S3, X: read the list again. With `FBD.BIN` on S3: the root if the directory is gone |
+| A–Z, 0–9 | Cursor to the next entry starting with the character |
 | BREAK | End FB. During a copy: stop the copy |
 | BS, CL | Name input, filter: delete a character, clear the field |
 

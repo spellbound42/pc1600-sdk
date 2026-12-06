@@ -6,7 +6,7 @@
 #include "menu.h"
 
 #ifdef FEATURE_FILTER
-Menu menuBrowse       = { "CPY", "DEL", "REN", "DEV", "ALL", "FLT" };   // split view, zoom 1
+Menu menuBrowse       = { "CPY", "DEL", "REN", "DEV", "ALL", "FLT" };   // split view, zoom view
 #else
 Menu menuBrowse       = { "CPY", "DEL", "REN", "DEV", "ALL", NULL  };
 #endif

@@ -52,15 +52,15 @@ TEST    .BIN|DATA    .TXT
   takes exactly 12 characters in the `FILENAME.EXT` layout.
 - Marks: the name inverted.
 - Cursor: the blinking ROM cursor, type `&02` (blinking square), on the first character of the
-  name, in the active pane only. It also shows which pane is active. The same in the zoom views
+  name, in the active pane only. It also shows which pane is active. The same in the zoom view
   (column 0).
 - An empty pane shows `no device` and the key that chooses one.
 - Directories (E1) come first, then files, each in the order of the device. A directory shows `/`
   instead of the dot, so its full name stays visible: `GAMES   /` for `GAMES`, `GAMES   /DIR`
-  for `GAMES.DIR`, while the file `GAMES.DIR` shows `GAMES   .DIR`. `/` as in the MEP path. Zoom level 1 shows
+  for `GAMES.DIR`, while the file `GAMES.DIR` shows `GAMES   .DIR`. `/` as in the MEP path. The zoom view shows
   `<DIR>` instead of a size. `12 Files` counts files only.
 
-### Zoom level 1 (V2)
+### Zoom view (V2)
 
 ```
 S2: 12 Files      96K free  <- header line, inverted
@@ -79,47 +79,11 @@ GAME    .BAS     123,456
 - Columns: name 0–11, `P` (protected) in 13, size right aligned in 15–25 (11 characters, 9 digits
   with thousands commas).
 - The header line also shows the free space in KB (one `GET ALLOC`), "n/a" if not supported.
-- In zoom level 1 S3 shows the path, the other devices show the free space. On S3 the free space
+- In the zoom view S3 shows the path, the other devices show the free space. On S3 the free space
   is "n/a" anyway (C5). The split view keeps `S3: 12 Files`, the path needs more room than 12
   columns. An active filter shows its mask at the right edge instead of the free space or, on S3,
   the count; the path gets the rest of the line (E3).
 - Cursor and marks as in the split view.
-
-### Zoom level 2 (V3)
-
-One file per screen.
-
-```
-FILENAME.EXT           P
-1,048,576  26-11-24 13:45
-BIN #2,&8000 RUN #2,&8003
- CPY DEL REN         ESC
-```
-
-| Line | Content |
-|------|---------|
-| 0 | Name, `P` at the right end if protected |
-| 1 | Size, date and time `YY-MM-DD hh:mm` |
-| 2 | Type with details, from the file header (see [File type](#file-type-v3)) |
-
-Line 2 by header:
-
-| Header | Line 2 |
-|--------|--------|
-| Binary with autostart | `BIN #2,&8000 RUN #2,&8003` |
-| Binary without autostart | `BIN #2,&8000 NO RUN` |
-| BASIC tokenized | `BASIC TOKENIZED` |
-| ASCII, first line starts with a line number | `BASIC ASCII (GUESS)` |
-| ASCII, otherwise | `TEXT (GUESS)` |
-
-Bank and address in the notation of the documentation (`#2,&8000`).
-
-Date and time from the directory entry, FAT format (`docs/curated/iocs-files.md`, TR 3.3.1 p.47):
-
-- Seconds are not shown.
-- Year field 0 (1980) is shown as `--`, e.g. `--11-24 13:45`. Files created on S2 or X may carry
-  year 0. S3 has the time stamps of the host files.
-- Date 0 altogether: `--`.
 
 ### Menu line (V4)
 
@@ -154,10 +118,10 @@ Keys without a label in the menu line.
 
 | Key | Action |
 |-----|--------|
-| Up, down | Move the cursor, scroll. Zoom level 2: previous or next file |
+| Up, down | Move the cursor, scroll |
 | Left, right | Switch the pane (split view) |
 | SPACE | Mark or unmark, then the cursor moves one line down |
-| MODE | Switch between split view and zoom level 1 (Q15) |
+| MODE | Switch between split view and zoom view (Q15) |
 | ENTER | On a directory: change into it (E1). On a file: load it after a confirmation (E2). Directories `FBD.BIN` only. In a dialog or the name input: OK |
 | BS | Name input only: delete a character |
 | CL | Name input only: clear the field, the input stays open |
@@ -168,22 +132,21 @@ Keys without a label in the menu line.
 | `+` | S3: as ENTER, on a directory only (E5), `FBD.BIN` only |
 | `-` | S3: go up one level (E5), `FBD.BIN` only |
 | `*` | S3, X: read the active pane again (E6) |
+| `A`–`Z`, `0`–`9` | Cursor to the next entry starting with the key, in the active pane (O6, Q22) |
 
 ### Function keys per state
 
 | State | F1 | F2 | F3 | F4 | F5 | F6 |
 |-------|----|----|----|----|----|----|
-| Split view, zoom level 1 | `CPY` | `DEL` | `REN` | `DEV` | `ALL` | `FLT` in `FBD.BIN` (E3), else empty |
-| Zoom level 2 | `CPY` | `DEL` | `REN` | | | `ESC` |
+| Split view, zoom view | `CPY` | `DEL` | `REN` | `DEV` | `ALL` | `FLT` in `FBD.BIN` (E3), else empty |
 | Dialog: target exists | `YES` | `NO` | `ALL` | | | `ESC` |
 | Dialog: confirm (delete, copy) | `YES` | | | | | `ESC` |
 | Name input | | | | | | `ESC` |
 | Error message | `OK` | | | | | |
 
-- In a dialog, the name input or zoom level 2 F6 is `ESC`. One table for split view and zoom
-  level 1. The menu line does not depend on the row under the cursor (Q15).
+- In a dialog or the name input F6 is `ESC`. One table for split view and zoom view. The menu line does not depend on the row under the cursor (Q15).
 - `ALL` marks all files of the active pane, or unmarks them if all are marked.
-- In zoom level 1 `CPY` copies to the device of the hidden
+- In the zoom view `CPY` copies to the device of the hidden
   pane, so the confirmation names the target, e.g. `COPY 3 FILES TO S3:?`.
 - Name input (rename, filter): input line above the menu line, the old name or the current mask
   as default. ENTER confirms, BS deletes a character, CL clears the field, F6 `ESC` cancels.
@@ -200,8 +163,8 @@ Keys without a label in the menu line.
   subdirectories are the first rows of the list, the pane counts them. 64
   entries (L1) take 768 bytes per pane, 128 in `FBD.BIN` 1536 bytes. They lie behind the data: at the start FB gives each pane
   as many entries as fit below the work areas of the peripherals (`PTRG`), at most 64 (`FBD.BIN`:
-  128). A CE-1600F takes 1065 bytes there and leaves 32 in `FB.BIN`, `FBD.BIN` keeps 128. Size and date are read
-  again for zoom level 1 and 2 from the directory entry.
+  128). A CE-1600F takes 1065 bytes there and leaves 32 in `FB.BIN`, `FBD.BIN` keeps 128. The size is read
+  again for the zoom view from the directory entry.
 - More entries than fit: the list stops, the pane shows "list truncated". Reading again on every
   scroll was rejected as too slow on the MEP.
 
@@ -216,20 +179,6 @@ Keys without a label in the menu line.
 - A copied file and a file answered with `NO` lose their mark. After an error or a stop the
   rest stays marked, a second `CPY` goes on there.
 - On an error: close both files, delete the incomplete target, report.
-
-## File type (V3)
-
-From the 16-byte file header, see `docs/curated/iocs-files.md` "File formats". It costs one `OPEN`
-plus one `RD` per file, so it is read in zoom level 2 only, not for the list.
-
-| Header | Type | Details shown |
-|--------|------|---------------|
-| `+&00` = `&FF`, mode `+&04` = `&10` | binary | load address, bank, autostart (or none) |
-| `+&00` = `&FF`, mode `+&04` = `&21` | BASIC tokenized | size |
-| `+&00` ≠ `&FF` | ASCII | size |
-
-ASCII files carry no type mark. Heuristic: a first line that starts with a line number is shown as
-BASIC ASCII, otherwise as text. The display marks the type as a guess.
 
 ## Device capabilities (D5)
 

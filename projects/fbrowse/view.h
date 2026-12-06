@@ -20,8 +20,8 @@ extern BOOL viewMenuHidden;
 // Draws the split view with the menu line, the cursor in pane aActive (0 left, 1 right).
 void viewDrawSplit(const Pane *aLeft, const Pane *aRight, UCHAR aActive, Menu aMenu);
 
-// Draws zoom level 1 of aPane: name, protect, size, free space in the header line.
-void viewDrawZoom1(const Pane *aPane, Menu aMenu);
+// Draws the zoom view of aPane: name, protect, size, free space in the header line.
+void viewDrawZoom(const Pane *aPane, Menu aMenu);
 
 // Dialog: aText in the line above the menu line, the menu line from aMenu. The list above stays.
 // With aCursor the cursor stands behind aText (name input), else it is off.

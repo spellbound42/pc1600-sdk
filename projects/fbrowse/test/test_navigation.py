@@ -50,7 +50,7 @@ def test_updn_scrolls_to_keep_the_cursor_shown(make_machine, s3):
     assert cursor_at(machine, 0, 2)
 
 
-def test_updn_in_zoom_level_1(make_machine, s3):
+def test_updn_in_zoom_view(make_machine, s3):
     machine = browser(make_machine, s3).key("mode rsv")
     assert screen(machine)[0].startswith("FILE0   .TXT")
     assert screen(machine.key("rsv"))[0].startswith("S2:  5 Files")

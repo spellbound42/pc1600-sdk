@@ -21,7 +21,7 @@
 #define COUNT_WIDTH     3       // up to 128 entries
 #define STATE_X         4       // header line: "S2: no media"
 
-// Zoom level 1
+// Zoom view
 #define PROTECT_X       13      // 'P'
 #define SIZE_X          15      // size in columns 15-25
 #define SIZE_WIDTH      11
@@ -188,7 +188,7 @@ static void drawMenu(Menu aMenu) {
 }
 
 
-// Header line of zoom level 1: count and free space in KB, "n/a" if the device cannot tell.
+// Header line of the zoom view: count and free space in KB, "n/a" if the device cannot tell.
 // FBD: S3 shows its path instead, cut at the front, and the count behind it. A filter
 // takes the place of the free space or the count, at the right edge.
 static void putZoomDeviceEntry(const Pane *aPane) {
@@ -243,8 +243,8 @@ static void putZoomDeviceEntry(const Pane *aPane) {
 }
 
 
-// Draws the header line, the list and the menu line. aRight NULL: zoom level 1 of aLeft, sizes
-// from paneSizes: one pass over the directory when zoom level 1 opens or the list changed, none
+// Draws the header line, the list and the menu line. aRight NULL: zoom view of aLeft, sizes
+// from paneSizes: one pass over the directory when the zoom view opens or the list changed, none
 // while scrolling (a SEARCH per row is slow on the MEP). aActive: the pane with the cursor.
 static void drawScreen(const Pane *aLeft, const Pane *aRight, const Pane *aActive, Menu aMenu) {
     const ULONG32   *size = aRight ? NULL : paneSizes(aLeft);
@@ -303,7 +303,7 @@ void viewDrawSplit(const Pane *aLeft, const Pane *aRight, UCHAR aActive, Menu aM
 }
 
 
-void viewDrawZoom1(const Pane *aPane, Menu aMenu) {
+void viewDrawZoom(const Pane *aPane, Menu aMenu) {
     drawScreen(aPane, NULL, aPane, aMenu);
 }
 
