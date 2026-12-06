@@ -58,7 +58,8 @@ instead of guesses.
 
 To build programs you need SDCC 4.2.0 (exactly this version), make and a C compiler for the host.
 The test suites also need git, curl, g++, cmake, ninja, python3 and the packages in
-`emu/requirements.txt`.
+`emu/requirements.txt`. The dev container in [`.devcontainer/`](.devcontainer/) has all of it: open the
+repository in VS Code and choose "Reopen in Container".
 
 ```sh
 emu/build.sh                                   # once: fetch and build the emulator
@@ -67,6 +68,8 @@ python3 -m pytest projects/fbrowse/test -n auto    # run its tests in the emulat
 ```
 
 Your own program: see "Use in a project" in [`sdk/README.md`](sdk/README.md).
+
+AI coding agents find their guidance in [`AGENTS.md`](AGENTS.md).
 
 ## Credits
 
