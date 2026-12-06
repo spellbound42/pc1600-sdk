@@ -1,0 +1,6 @@
+# Python packages for the test suites. Installed by postCreateCommand in
+# .devcontainer/devcontainer.json.
+pytest==8.3.5
+pytest-xdist==3.6.1
+# LCD screenshots as PNG
+Pillow==10.2.0

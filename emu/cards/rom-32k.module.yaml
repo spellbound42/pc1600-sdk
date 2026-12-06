@@ -1,0 +1,35 @@
+# rom-32k: 32 KB of mask ROM for slot 1 or 2 of the PC-1600, every byte &55, no further module
+# header. &55, not &FF, so that it differs from an empty slot, whose open bus reads &FF, and so
+# that MEMORYCHK reports ROM: it does only with &55 at the start of the 2 KB block. A neutral
+# template for all projects.
+format: memory-module
+format-version: 1
+module-name: "rom-32k"
+template: true
+description: "32 KB ROM, every byte 55H, no further module header"
+compatible-hosts: [PC-1600-Slot-1, PC-1600-Slot-2]
+definition-terminology: PC-1600-Slot-1
+battery: true   # calcu loads a module from a file only as a battery-backed medium
+regions:
+  - name: rom
+    capacity: 0x8000
+    banking: none
+    content: rom
+    addressing:
+      any-of:
+        - all-of:
+            - chip-select: RAM2
+            - signal-negated: PVOUT
+          span: 0x4000
+          maps-to: 0x0000
+        - all-of:
+            - chip-select: RAM2
+            - signal: PVOUT
+          span: 0x4000
+          maps-to: 0x4000
+    initial-content:
+      blocks:
+        - offset: 0x0000
+          encoding: addressed-hex
+          bytes: |
+            $0000: 55...

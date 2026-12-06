@@ -1,0 +1,7 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+# built programs, release assets only
+*.BIN
+!projects/fbrowse/test/s3/*.BIN

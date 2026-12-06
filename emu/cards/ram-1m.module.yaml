@@ -1,0 +1,42 @@
+# ram-1m: blank, battery-backed RAM for slot 2 of the PC-1600, 1 MB in 32
+# vertical banks of 32 KB. OUT (28H) latches the bank number from the data
+# lines D0, D1, D2, D3, D4. A higher bank number mirrors a lower bank, as on a module
+# that decodes only these lines. PVOUT selects the lower or upper 16 KB of
+# the bank in the window &8000-&BFFF. A neutral template for all projects.
+format: memory-module
+format-version: 1
+module-name: "ram-1m"
+template: true
+description: "1 MB RAM, vertically banked, blank (slot 2)"
+compatible-hosts: [PC-1600-Slot-2]
+definition-terminology: PC-1600-Slot-2
+battery: true
+regions:
+  - name: ram
+    pc1600-module-class: plain-ram-no-header
+    content:
+      kind: regular
+      writable: true
+      power-up-fill: 0x00
+    addressing:
+      chip-select: RAM1
+    banking:
+      latch:
+        type: trigger-based
+        trigger: { io-port: 0x28 }
+        sampled-lines: [D0, D1, D2, D3, D4]
+        source-domain: data
+      bank-count: 32
+      bank-size: 0x8000
+      bank-window:
+        any-of:
+          - all-of:
+              - chip-select: RAM1
+              - signal-negated: PVOUT
+            span: 0x4000
+            maps-to: 0x0000
+          - all-of:
+              - chip-select: RAM1
+              - signal: PVOUT
+            span: 0x4000
+            maps-to: 0x4000
