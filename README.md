@@ -6,14 +6,19 @@ brings together what is known about the machine.
 
 ## Download
 
-Two programs written in C with this SDK, ready to use, with their documentation. They are attached to the
-[latest release](https://github.com/spellbound42/pc1600-sdk/releases/latest), their source code and
-tests are in this repository:
+Two programs written in C with this SDK, ready to use. Each has its own releases, their source code
+and tests are in this repository:
 
-- `SRAMTEST.BIN`: non invasive test of a RAM module in S2 ([source](projects/sramtest/))
-- `FB.BIN`, `FBD.BIN`: two-pane file browser for S2, S3 and X ([source](projects/fbrowse/))
+| Program | Download | Source |
+|---------|----------|--------|
+| `SRAMTEST.BIN`: non invasive test of a RAM module in S2 | [sramtest releases](https://github.com/spellbound42/pc1600-sdk/releases?q=sramtest&expanded=true) | [`projects/sramtest/`](projects/sramtest/) |
+| `FB.BIN`, `FBD.BIN`: two-pane file browser for S2, S3 and X | [fbrowse releases](https://github.com/spellbound42/pc1600-sdk/releases?q=fbrowse&expanded=true) | [`projects/fbrowse/`](projects/fbrowse/) |
 
-How to start a program is described in its documentation.
+Take the newest release of the program and download the zip under "Assets". It holds the program, its
+manual as PDF and the license. How to start a program is described in its manual.
+
+The SDK has releases of its own, tagged `sdk-v<version>`: [sdk releases](https://github.com/spellbound42/pc1600-sdk/releases?q=sdk&expanded=true).
+All releases: [spellbound42/pc1600-sdk/releases](https://github.com/spellbound42/pc1600-sdk/releases).
 
 ## The system documentation
 
