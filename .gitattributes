@@ -1,0 +1,15 @@
+# Line endings: store and check out text files with LF on all platforms,
+# so the Windows working copy and the Linux dev container see identical files.
+* text=auto eol=lf
+
+# Binary files: never touch line endings, no text diff.
+*.bin   binary
+*.BIN   binary
+*.BAS   binary
+*.pdf   binary
+*.zip   binary
+*.png   binary
+*.jpg   binary
+
+# Test data of the emulator's host drive: byte exact, e.g. CR LF and &1A of .BAS files.
+**/test/s3/** binary
