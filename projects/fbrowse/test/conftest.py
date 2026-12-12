@@ -13,7 +13,6 @@ pytest_plugins = ["calcu_testkit"]
 
 PROJECT = Path(__file__).resolve().parents[1]
 S3_TEMPLATE = Path(__file__).resolve().parent / "s3"
-FLOPPY = PROJECT.parents[1] / "emu/src/library/media/floppies/formatted.floppy.yaml"
 RAM_MODULE = "$emu/ram-256k.module.yaml"
 
 
@@ -124,8 +123,10 @@ def s3(tmp_path):
 @pytest.fixture
 def floppy(tmp_path):
     """A copy of the formatted floppy of calc-u for the CE-1600F, so the original stays as it is."""
+    from calcu_testkit import find_harness  # late: the plugin must be registered first
+
     disk = tmp_path / "formatted.floppy.yaml"
-    shutil.copy(FLOPPY, disk)
+    shutil.copy(find_harness("c1600").layout().floppies / disk.name, disk)
     return disk
 
 

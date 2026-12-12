@@ -96,7 +96,7 @@ missing stub fails with a hint. `sdkcall.py` also refuses a stub whose code reac
 
 ## Driver mechanics
 
-Calc-U-1600 1.0.0, calcu-testkit 0.9.5:
+calcu-testkit 0.9.7, harness protocol 0.9:
 
 - Debug target is `SC7852`, memory space `memory`. The session has methods for `peek`, `poke`,
   `expect_memory`, `registers`, `step`, `resume`, `run_to`, `save_state`, `restore_state`.

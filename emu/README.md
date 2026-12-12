@@ -7,7 +7,7 @@ package `calcu-testkit` of [Calc-U-SDK](https://github.com/tinue/Calc-U-SDK), in
 
 | File | Content |
 |------|---------|
-| `VERSION` | calc-u commit in use (tag `calc-u-1600-v1.0.0-pre`) |
+| `VERSION` | calc-u commit that `build.sh` builds, the tested default (a pre-release of Calc-U-1600 1.0.0) |
 | `build.sh` | Fetches the checkout, adds the ROMs, builds `calcu` |
 | `cards/` | Neutral memory modules, templates for all projects |
 | `requirements.txt` | Python packages for the test suites, with the test driver |
@@ -16,7 +16,8 @@ package `calcu-testkit` of [Calc-U-SDK](https://github.com/tinue/Calc-U-SDK), in
 ## Rules
 
 - Do not modify `src/`. Change `VERSION` instead.
-- `VERSION` and the version of `calcu-testkit` in `requirements.txt` belong together, check both on an update.
+- `calcu-testkit` in `requirements.txt` is the dependency: it sets the version of the harness protocol the emulator
+  must speak, now 0.9. `VERSION` is only the default, any Calc-U-1600 with a fitting protocol works, see "Protocol".
 - Test a program here before asking for a run on the hardware.
 - A pass proves the software against a model. Hardware behaviour stays confirmed on real hardware only.
 - Tests and cards of a project stay in that project. Only neutral parts belong here.
@@ -40,9 +41,27 @@ To update, change `VERSION` and run it again.
 set with upstream `src/products/calc-u-1600/roms/fetch_roms.sh`. Provenance and licensing of the images are
 in `roms/README.md` there.
 
+## Protocol
+
+Driver and emulator talk over the
+[harness protocol](https://github.com/tinue/calc-u/blob/main/docs/formats/harness.md), which has a version of its
+own, independent of their releases. The driver checks it when a test starts the emulator:
+
+| Protocol of the emulator | Result |
+|--------------------------|--------|
+| Same major version, same or higher minor version | Runs |
+| Lower minor version, other major version, or none | The test fails, the message names the side to update |
+
+Another emulator than the one from `build.sh`: set `CALCU` to its `calcu`. With `CALCU` unset the driver takes an
+installed Calc-U-1600. The protocol does not cover how exactly the PC-1600 is emulated, so repeat a test that fails
+only there with the default.
+
+The protocol becomes 1.0 with the release of Calc-U-1600 1.0.0 and Calc-U-SDK 1.0.0. 0.9 and 1.0 refuse each other:
+move `calcu-testkit` and `VERSION` to these releases in one step.
+
 ## A test project
 
-The guide is the [Calc-U Testkit Manual](https://github.com/tinue/Calc-U-SDK/blob/v0.9.5/docs/testkit/manual.md):
+The guide is the [Calc-U Testkit Manual](https://github.com/tinue/Calc-U-SDK/blob/v0.9.7/docs/testkit/manual.md):
 setup, fixture `make_machine`, steps, reads, paths. In this repository a test project needs two files, with paths
 relative to its own folder:
 
