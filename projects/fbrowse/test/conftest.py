@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-pytest_plugins = ["calcu_pytest"]
+pytest_plugins = ["calcu_testkit"]
 
 PROJECT = Path(__file__).resolve().parents[1]
 S3_TEMPLATE = Path(__file__).resolve().parent / "s3"

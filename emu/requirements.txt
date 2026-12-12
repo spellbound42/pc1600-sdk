@@ -4,3 +4,5 @@ pytest==8.3.5
 pytest-xdist==3.6.1
 # LCD screenshots as PNG
 Pillow==10.2.0
+# Test driver of the emulator, from Calc-U-SDK
+calcu-testkit @ git+https://github.com/tinue/Calc-U-SDK@v0.9.5#subdirectory=python

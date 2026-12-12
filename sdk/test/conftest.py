@@ -12,10 +12,9 @@ PROGRAM = True starts the stub from line 10 of a BASIC program instead of a dire
 import pytest
 
 import stubs
-from machine import Machine
 from sdkcall import Agent
 
-pytest_plugins = ["calcu_pytest"]
+pytest_plugins = ["calcu_testkit"]
 
 STUBS = pytest.StashKey[str]()
 
@@ -45,14 +44,15 @@ def pytest_configure(config):
 
 def pytest_calcu_report_facts(config):
     """The lib and the stubs of the run in the header of the driver's report."""
-    from report import sha256   # the driver's report, registered by calcu_pytest
+    from calcu_testkit.report import sha256   # the driver's report
 
     return {"libpc1600.lib": f"{stubs.LIB} {sha256(stubs.LIB)}", "Stubs": config.stash.get(STUBS, "?")}
 
 
 @pytest.fixture(scope="module")
 def _ready(request, tmp_path_factory):
-    from calcu_pytest import path_names     # late: the plugin must be registered first
+    from calcu_testkit import path_names    # late: the plugin must be registered first
+    from calcu_testkit.pc1600 import Machine
 
     work = tmp_path_factory.mktemp(request.path.parent.name)
     options = getattr(request.module, "MACHINE", {})      # e.g. MACHINE = {"slot_2": "CE-1600M"}

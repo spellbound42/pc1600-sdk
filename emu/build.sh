@@ -29,3 +29,4 @@ cmake --build "$SRC/build/tools" --target calcu >>"$SRC/build.log" 2>&1 ||
     { cat "$SRC/build.log"; exit 1; }
 
 echo "emu: built $COMMIT"
+echo "emu: the test suites need CALCU=$SRC/build/tools/library/harness/cli/calcu"
