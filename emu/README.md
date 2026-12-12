@@ -1,20 +1,23 @@
 # emu — PC-1600 emulator
 
 Headless PC-1600 for tests and development of any program in this repository. It is the harness program
-`calcu` of [Calc-U-1600](https://github.com/tinue/calc-u) by Martin Erzberger (GPL-3.0), with its pytest
-driver, in the commit from `VERSION`. Its source stays out of this repository, `build.sh` fetches and builds it.
+`calcu` of [Calc-U-1600](https://github.com/tinue/calc-u) by Martin Erzberger (GPL-3.0), in the commit from
+`VERSION`. Its source stays out of this repository, `build.sh` fetches and builds it. The pytest driver is the
+package `calcu-testkit` of [Calc-U-SDK](https://github.com/tinue/Calc-U-SDK), in the version from `requirements.txt`.
 
 | File | Content |
 |------|---------|
-| `VERSION` | calc-u commit in use (tag `calc-u-1600-v0.9.1`) |
+| `VERSION` | calc-u commit that `build.sh` builds, the tested default (a pre-release of Calc-U-1600 1.0.0) |
 | `build.sh` | Fetches the checkout, adds the ROMs, builds `calcu` |
 | `cards/` | Neutral memory modules, templates for all projects |
-| `requirements.txt` | Python packages for the test suites |
+| `requirements.txt` | Python packages for the test suites, with the test driver |
 | `src/` | The calc-u checkout and its build, generated, ignored by git |
 
 ## Rules
 
 - Do not modify `src/`. Change `VERSION` instead.
+- `calcu-testkit` in `requirements.txt` is the dependency: it sets the version of the harness protocol the emulator
+  must speak, now 0.9. `VERSION` is only the default, any Calc-U-1600 with a fitting protocol works, see "Protocol".
 - Test a program here before asking for a run on the hardware.
 - A pass proves the software against a model. Hardware behaviour stays confirmed on real hardware only.
 - Tests and cards of a project stay in that project. Only neutral parts belong here.
@@ -22,8 +25,13 @@ driver, in the commit from `VERSION`. Its source stays out of this repository, `
 ## Build
 
 ```sh
+python3 -m pip install -r emu/requirements.txt
 emu/build.sh
+export CALCU="$PWD/emu/src/build/tools/library/harness/cli/calcu"
 ```
+
+The driver finds `calcu` by the environment variable `CALCU`. The dev container installs the packages and sets
+`CALCU` itself, there only `emu/build.sh` is left. Rebuild a container made before Calc-U-1600 1.0.0.
 
 Needs git, curl, g++, cmake, ninja, python3 and network (`github.com`, `raw.githubusercontent.com`,
 `release-assets.githubusercontent.com`) for the first build, about 90 seconds. Afterwards it runs offline.
@@ -33,23 +41,34 @@ To update, change `VERSION` and run it again.
 set with upstream `src/products/calc-u-1600/roms/fetch_roms.sh`. Provenance and licensing of the images are
 in `roms/README.md` there.
 
-Self test of the driver:
+## Protocol
 
-```sh
-cd emu/src && python3 -m pytest -n auto products/calc-u-1600/tools/machine
-```
+Driver and emulator talk over the
+[harness protocol](https://github.com/tinue/calc-u/blob/main/docs/formats/harness.md), which has a version of its
+own, independent of their releases. The driver checks it when a test starts the emulator:
+
+| Protocol of the emulator | Result |
+|--------------------------|--------|
+| Same major version, same or higher minor version | Runs |
+| Lower minor version, other major version, or none | The test fails, the message names the side to update |
+
+Another emulator than the one from `build.sh`: set `CALCU` to its `calcu`. With `CALCU` unset the driver takes an
+installed Calc-U-1600. The protocol does not cover how exactly the PC-1600 is emulated, so repeat a test that fails
+only there with the default.
+
+The protocol becomes 1.0 with the release of Calc-U-1600 1.0.0 and Calc-U-SDK 1.0.0. 0.9 and 1.0 refuse each other:
+move `calcu-testkit` and `VERSION` to these releases in one step.
 
 ## A test project
 
-The guide is `src/products/calc-u-1600/docs/testing/README.md`: setup, fixture `make_machine`, steps, reads,
-paths. In this repository a test project needs two files, with paths relative to its own folder:
+The guide is the [Calc-U Testkit Manual](https://github.com/tinue/Calc-U-SDK/blob/v0.9.7/docs/testkit/manual.md):
+setup, fixture `make_machine`, steps, reads, paths. In this repository a test project needs two files, with paths
+relative to its own folder:
 
 `pytest.ini`
 
 ```ini
 [pytest]
-pythonpath = ../../emu/src/products/calc-u-1600/tools/machine
-             ../../emu/src/library/harness/python
 addopts = -p no:cacheprovider
 calcu_paths =
     cards = ../../emu/cards
@@ -58,7 +77,7 @@ calcu_paths =
 `conftest.py`
 
 ```python
-pytest_plugins = ["calcu_pytest"]
+pytest_plugins = ["calcu_testkit"]
 ```
 
 ```python
@@ -69,7 +88,7 @@ def test_answer(make_machine):
 
 A report of each run comes from the driver: name a folder with `calcu_report = reports` (and
 `calcu_report_title = …`) in `pytest.ini`, add own lines with the hook `pytest_calcu_report_facts(config)`
-in `conftest.py`, see section "The run's report" of the guide.
+in `conftest.py`, see "Write a report of each run" in the guide.
 
 Run with `python3 -m pytest -n auto` in the project folder, `uv` is not needed. Each machine works in a folder
 of its own, so tests run in parallel. Prefer checks on memory (`peek`, `expect_memory`) or the card image

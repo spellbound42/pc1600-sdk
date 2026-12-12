@@ -1,6 +1,6 @@
 # PC-1600 SDK test suite
 
-Regression safety net for `libpc1600.lib`, run on the emulator (`emu/`, calc-u driver).
+Regression safety net for `libpc1600.lib`, run on the emulator (`emu/`, driver `calcu-testkit`).
 
 ```
 make -C sdk/test                       # build all stubs (optional, see below)
@@ -96,7 +96,7 @@ missing stub fails with a hint. `sdkcall.py` also refuses a stub whose code reac
 
 ## Driver mechanics
 
-calc-u 0.9.1:
+calcu-testkit 0.9.7, harness protocol 0.9:
 
 - Debug target is `SC7852`, memory space `memory`. The session has methods for `peek`, `poke`,
   `expect_memory`, `registers`, `step`, `resume`, `run_to`, `save_state`, `restore_state`.

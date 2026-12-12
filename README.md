@@ -63,6 +63,7 @@ repository in VS Code and choose "Reopen in Container".
 
 ```sh
 emu/build.sh                                   # once: fetch and build the emulator
+export CALCU="$PWD/emu/src/build/tools/library/harness/cli/calcu"    # not in the dev container
 make -C projects/fbrowse                       # build FB.BIN and FBD.BIN, and the SDK
 python3 -m pytest projects/fbrowse/test -n auto    # run its tests in the emulator
 ```
@@ -74,7 +75,8 @@ AI coding agents find their guidance in [`AGENTS.md`](AGENTS.md).
 ## Credits
 
 The tests run on [Calc-U-1600](https://github.com/tinue/calc-u) by Martin Erzberger (GPL-3.0), a
-PC-1600 emulator with a pytest driver. `emu/build.sh` fetches it, it is not part of this repository.
+PC-1600 emulator, and its pytest driver from [Calc-U-SDK](https://github.com/tinue/Calc-U-SDK). `emu/build.sh`
+fetches the emulator, `emu/requirements.txt` names the driver, neither is part of this repository.
 
 ## License
 

@@ -9,6 +9,10 @@
     "ghcr.io/devcontainers/features/python:1": { "installTools": false }
   },
   "remoteUser": "vscode",
+  // The emulator the test driver runs, built by emu/build.sh
+  "containerEnv": {
+    "CALCU": "${containerWorkspaceFolder}/emu/src/build/tools/library/harness/cli/calcu"
+  },
   // The Python packages of the test suites. The python feature uses the system Python (PEP 668),
   // so pip needs --break-system-packages; as user "vscode" they go to ~/.local.
   "postCreateCommand": "python3 -m pip install --break-system-packages -r emu/requirements.txt"
