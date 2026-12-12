@@ -1,20 +1,22 @@
 # emu — PC-1600 emulator
 
 Headless PC-1600 for tests and development of any program in this repository. It is the harness program
-`calcu` of [Calc-U-1600](https://github.com/tinue/calc-u) by Martin Erzberger (GPL-3.0), with its pytest
-driver, in the commit from `VERSION`. Its source stays out of this repository, `build.sh` fetches and builds it.
+`calcu` of [Calc-U-1600](https://github.com/tinue/calc-u) by Martin Erzberger (GPL-3.0), in the commit from
+`VERSION`. Its source stays out of this repository, `build.sh` fetches and builds it. The pytest driver is the
+package `calcu-testkit` of [Calc-U-SDK](https://github.com/tinue/Calc-U-SDK), in the version from `requirements.txt`.
 
 | File | Content |
 |------|---------|
-| `VERSION` | calc-u commit in use (tag `calc-u-1600-v0.9.1`) |
+| `VERSION` | calc-u commit in use (tag `calc-u-1600-v1.0.0-pre`) |
 | `build.sh` | Fetches the checkout, adds the ROMs, builds `calcu` |
 | `cards/` | Neutral memory modules, templates for all projects |
-| `requirements.txt` | Python packages for the test suites |
+| `requirements.txt` | Python packages for the test suites, with the test driver |
 | `src/` | The calc-u checkout and its build, generated, ignored by git |
 
 ## Rules
 
 - Do not modify `src/`. Change `VERSION` instead.
+- `VERSION` and the version of `calcu-testkit` in `requirements.txt` belong together, check both on an update.
 - Test a program here before asking for a run on the hardware.
 - A pass proves the software against a model. Hardware behaviour stays confirmed on real hardware only.
 - Tests and cards of a project stay in that project. Only neutral parts belong here.
@@ -22,8 +24,13 @@ driver, in the commit from `VERSION`. Its source stays out of this repository, `
 ## Build
 
 ```sh
+python3 -m pip install -r emu/requirements.txt
 emu/build.sh
+export CALCU="$PWD/emu/src/build/tools/library/harness/cli/calcu"
 ```
+
+The driver finds `calcu` by the environment variable `CALCU`. The dev container installs the packages and sets
+`CALCU` itself, there only `emu/build.sh` is left. Rebuild a container made before Calc-U-1600 1.0.0.
 
 Needs git, curl, g++, cmake, ninja, python3 and network (`github.com`, `raw.githubusercontent.com`,
 `release-assets.githubusercontent.com`) for the first build, about 90 seconds. Afterwards it runs offline.
@@ -33,23 +40,16 @@ To update, change `VERSION` and run it again.
 set with upstream `src/products/calc-u-1600/roms/fetch_roms.sh`. Provenance and licensing of the images are
 in `roms/README.md` there.
 
-Self test of the driver:
-
-```sh
-cd emu/src && python3 -m pytest -n auto products/calc-u-1600/tools/machine
-```
-
 ## A test project
 
-The guide is `src/products/calc-u-1600/docs/testing/README.md`: setup, fixture `make_machine`, steps, reads,
-paths. In this repository a test project needs two files, with paths relative to its own folder:
+The guide is the [Calc-U Testkit Manual](https://github.com/tinue/Calc-U-SDK/blob/v0.9.5/docs/testkit/manual.md):
+setup, fixture `make_machine`, steps, reads, paths. In this repository a test project needs two files, with paths
+relative to its own folder:
 
 `pytest.ini`
 
 ```ini
 [pytest]
-pythonpath = ../../emu/src/products/calc-u-1600/tools/machine
-             ../../emu/src/library/harness/python
 addopts = -p no:cacheprovider
 calcu_paths =
     cards = ../../emu/cards
@@ -58,7 +58,7 @@ calcu_paths =
 `conftest.py`
 
 ```python
-pytest_plugins = ["calcu_pytest"]
+pytest_plugins = ["calcu_testkit"]
 ```
 
 ```python
@@ -69,7 +69,7 @@ def test_answer(make_machine):
 
 A report of each run comes from the driver: name a folder with `calcu_report = reports` (and
 `calcu_report_title = …`) in `pytest.ini`, add own lines with the hook `pytest_calcu_report_facts(config)`
-in `conftest.py`, see section "The run's report" of the guide.
+in `conftest.py`, see "Write a report of each run" in the guide.
 
 Run with `python3 -m pytest -n auto` in the project folder, `uv` is not needed. Each machine works in a folder
 of its own, so tests run in parallel. Prefer checks on memory (`peek`, `expect_memory`) or the card image
