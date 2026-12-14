@@ -76,7 +76,9 @@ AI coding agents find their guidance in [`AGENTS.md`](AGENTS.md).
 
 The tests run on [Calc-U-1600](https://github.com/tinue/calc-u) by Martin Erzberger (GPL-3.0), a
 PC-1600 emulator, and its pytest driver from [Calc-U-SDK](https://github.com/tinue/Calc-U-SDK). `emu/build.sh`
-fetches the emulator, `emu/requirements.txt` names the driver, neither is part of this repository.
+fetches the emulator, `emu/requirements.txt` names the driver, neither is part of this repository. Calc-U-SDK also has
+commented ROM listings and a debugger for assembler programs, see
+["Calc-U-SDK" in `emu/README.md`](emu/README.md#calc-u-sdk).
 
 ## License
 

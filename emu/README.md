@@ -60,6 +60,101 @@ only there with the default.
 Calc-U-1600 1.0.0 and Calc-U-SDK 1.0.0 speak protocol 1.0. Their pre-releases speak 0.9 or none, 0.9 and 1.0 refuse
 each other.
 
+## Calc-U-SDK
+
+The test suites need only the Testkit of Calc-U-SDK, and `pip install -r emu/requirements.txt` gets it from GitHub. Get
+Calc-U-SDK itself if you also want one of these:
+
+| You want | Get |
+|----------|-----|
+| ROM names and the commented ROM listings, to read and search | Clone or zip |
+| To read or change the Testkit, or to install it without git | Clone or zip |
+| `cuasm`, the assembler, on the command line | Clone or zip, then `install.sh` |
+| To debug assembler programs in VS Code | `.vsix` |
+
+Clone and zip hold the same files. The clone is updated with git, the zip needs no git to download. Take version 1.0.0,
+the one in `requirements.txt`. Keep it outside this repository.
+
+### Clone the repository
+
+```sh
+git clone --branch v1.0.0 https://github.com/tinue/Calc-U-SDK.git ~/Calc-U-SDK
+```
+
+To change to another release later: `git -C ~/Calc-U-SDK fetch --tags`, then `git -C ~/Calc-U-SDK checkout <tag>`.
+Change `requirements.txt` with it.
+
+### Download from the release page
+
+The [release 1.0.0](https://github.com/tinue/Calc-U-SDK/releases/tag/v1.0.0) has two files under "Assets". Each works
+without the other:
+
+| Asset | Content |
+|-------|---------|
+| `Calc-U-SDK-1.0.0.zip` | The files of the clone: Testkit, ROM listings, include files, templates, manuals, `install.sh`. No built programs |
+| `calcu-debug-1.0.0.vsix` | The VS Code extension Calc-U Debugger, with its own assembler, include files and ROM listings |
+
+"Source code (zip)" and "(tar.gz)", which GitHub adds, are not needed.
+
+The zip, unpacked to the same folder as the clone:
+
+```sh
+curl -fLO https://github.com/tinue/Calc-U-SDK/releases/download/v1.0.0/Calc-U-SDK-1.0.0.zip
+unzip -q Calc-U-SDK-1.0.0.zip
+mv Calc-U-SDK-1.0.0 ~/Calc-U-SDK
+```
+
+The extension, without unpacking it:
+
+```sh
+curl -fLO https://github.com/tinue/Calc-U-SDK/releases/download/v1.0.0/calcu-debug-1.0.0.vsix
+code --install-extension calcu-debug-1.0.0.vsix
+```
+
+### Use the clone or the unpacked zip
+
+**ROM names and listings** are in `machines/pc1600/`, ready to read:
+
+| Path | Content |
+|------|---------|
+| `include/PC1600.inc` | Names and addresses that are the same in both ROM versions |
+| `include/PC1600-NEW.inc`, `PC1600-OLD.inc` | Names and addresses of one ROM version |
+| `disasm/new/`, `disasm/old/` | The commented listing of each ROM bank, `new` is the version `docs/curated/` refers to |
+| `disasm/ce1600p/` | The ROMs of the CE-1600P |
+
+```sh
+grep -rnw BANKCAL ~/Calc-U-SDK/machines/pc1600/include/PC1600.inc ~/Calc-U-SDK/machines/pc1600/disasm/new/
+```
+
+The include files are for `cuasm`, SDCC does not read them.
+
+**The Testkit** from this folder instead of GitHub, the other packages as before:
+
+```sh
+grep -v '^calcu-testkit' emu/requirements.txt | python3 -m pip install -r /dev/stdin ~/Calc-U-SDK/python
+```
+
+Run it again after a change of the Testkit. `python3 -m pip freeze` shows which one is installed: the line
+`calcu-testkit @` ends in a `file://` path or in the GitHub address. In the dev container add
+`--break-system-packages` after `install`.
+
+**The assembler** `cuasm` is built or downloaded by the installer, into `toolchain/bin/`:
+
+```sh
+~/Calc-U-SDK/install.sh --tools-only
+~/Calc-U-SDK/toolchain/bin/cuasm --version
+```
+
+It needs curl, git, python3 and network. Without `--tools-only` it also installs the extension into VS Code. The
+programs in this repository are built with SDCC and do not need `cuasm`.
+
+### Use the debugger
+
+It debugs programs written for `cuasm` in the app Calc-U-1600 1.0.0 or later, not in the `calcu` from `build.sh`. It
+has no source view for C: it reads the debug info of `cuasm` only, SDCC writes none. The
+[Calc-U Debugger Manual](https://github.com/tinue/Calc-U-SDK/blob/v1.0.0/docs/debugger/manual.md) describes the setup
+and the first program.
+
 ## A test project
 
 The guide is the [Calc-U Testkit Manual](https://github.com/tinue/Calc-U-SDK/blob/v1.0.0/docs/testkit/manual.md):
