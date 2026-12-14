@@ -1,13 +1,13 @@
 # emu — PC-1600 emulator
 
 Headless PC-1600 for tests and development of any program in this repository. It is the harness program
-`calcu` of [Calc-U-1600](https://github.com/tinue/calc-u) by Martin Erzberger (GPL-3.0), in the commit from
+`calcu` of [Calc-U-1600](https://github.com/tinue/calc-u) by Martin Erzberger (GPL-3.0), in the release from
 `VERSION`. Its source stays out of this repository, `build.sh` fetches and builds it. The pytest driver is the
 package `calcu-testkit` of [Calc-U-SDK](https://github.com/tinue/Calc-U-SDK), in the version from `requirements.txt`.
 
 | File | Content |
 |------|---------|
-| `VERSION` | calc-u commit that `build.sh` builds, the tested default (a pre-release of Calc-U-1600 1.0.0) |
+| `VERSION` | calc-u release tag that `build.sh` builds, the tested default (Calc-U-1600 1.0.0) |
 | `build.sh` | Fetches the checkout, adds the ROMs, builds `calcu` |
 | `cards/` | Neutral memory modules, templates for all projects |
 | `requirements.txt` | Python packages for the test suites, with the test driver |
@@ -17,7 +17,7 @@ package `calcu-testkit` of [Calc-U-SDK](https://github.com/tinue/Calc-U-SDK), in
 
 - Do not modify `src/`. Change `VERSION` instead.
 - `calcu-testkit` in `requirements.txt` is the dependency: it sets the version of the harness protocol the emulator
-  must speak, now 0.9. `VERSION` is only the default, any Calc-U-1600 with a fitting protocol works, see "Protocol".
+  must speak, now 1.0. `VERSION` is only the default, any Calc-U-1600 with a fitting protocol works, see "Protocol".
 - Test a program here before asking for a run on the hardware.
 - A pass proves the software against a model. Hardware behaviour stays confirmed on real hardware only.
 - Tests and cards of a project stay in that project. Only neutral parts belong here.
@@ -31,7 +31,8 @@ export CALCU="$PWD/emu/src/build/tools/library/harness/cli/calcu"
 ```
 
 The driver finds `calcu` by the environment variable `CALCU`. The dev container installs the packages and sets
-`CALCU` itself, there only `emu/build.sh` is left. Rebuild a container made before Calc-U-1600 1.0.0.
+`CALCU` itself, there only `emu/build.sh` is left. Rebuild the container after a change of
+`requirements.txt`.
 
 Needs git, curl, g++, cmake, ninja, python3 and network (`github.com`, `raw.githubusercontent.com`,
 `release-assets.githubusercontent.com`) for the first build, about 90 seconds. Afterwards it runs offline.
@@ -44,7 +45,7 @@ in `roms/README.md` there.
 ## Protocol
 
 Driver and emulator talk over the
-[harness protocol](https://github.com/tinue/calc-u/blob/main/docs/formats/harness.md), which has a version of its
+[harness protocol](https://github.com/tinue/calc-u/blob/calc-u-1600-v1.0.0/docs/formats/harness.md), which has a version of its
 own, independent of their releases. The driver checks it when a test starts the emulator:
 
 | Protocol of the emulator | Result |
@@ -56,12 +57,12 @@ Another emulator than the one from `build.sh`: set `CALCU` to its `calcu`. With 
 installed Calc-U-1600. The protocol does not cover how exactly the PC-1600 is emulated, so repeat a test that fails
 only there with the default.
 
-The protocol becomes 1.0 with the release of Calc-U-1600 1.0.0 and Calc-U-SDK 1.0.0. 0.9 and 1.0 refuse each other:
-move `calcu-testkit` and `VERSION` to these releases in one step.
+Calc-U-1600 1.0.0 and Calc-U-SDK 1.0.0 speak protocol 1.0. Their pre-releases speak 0.9 or none, 0.9 and 1.0 refuse
+each other.
 
 ## A test project
 
-The guide is the [Calc-U Testkit Manual](https://github.com/tinue/Calc-U-SDK/blob/v0.9.7/docs/testkit/manual.md):
+The guide is the [Calc-U Testkit Manual](https://github.com/tinue/Calc-U-SDK/blob/v1.0.0/docs/testkit/manual.md):
 setup, fixture `make_machine`, steps, reads, paths. In this repository a test project needs two files, with paths
 relative to its own folder:
 
