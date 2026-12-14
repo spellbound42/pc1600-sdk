@@ -80,7 +80,7 @@ PC-1600 emulator with a pytest driver. `emu/build.sh` fetches it, it is not part
 
 ## License
 
-MIT, see [`LICENSE`](LICENSE). Exception: the level layouts of Block Dude stay with the creators of the
-original game, see [`projects/blockdude/LICENSE`](projects/blockdude/LICENSE).
+MIT, see [`LICENSE`](LICENSE). A project with its own `LICENSE` may exclude parts of its content from
+the MIT License, its `LICENSE` names them.
 
 SHARP and PC-1600 are trademarks of SHARP Corporation. This project is not affiliated with SHARP.

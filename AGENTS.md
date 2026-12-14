@@ -54,8 +54,8 @@ python3 -m pytest projects/blockdude/test -n auto
   Each ROM wrapper covers one documented ROM routine and carries its name.
 - The SDK and `docs/curated/` name no program, neither by name nor by path. Programs build on them, never
   the other way round.
-- `projects/blockdude/LICENSE` excludes the level layouts in `projects/blockdude/levels/` from the MIT
-  License: do not copy them into other projects or relicense them.
+- A project with its own `LICENSE` may exclude content from the MIT License. Read it before you copy
+  anything from that project, and never relicense excluded content.
 - Programs do not refer to each other. Code moves from a program into the SDK when it is clearly general
   or a second program needs it.
 - Code and tests do not cite requirement IDs or sections of design documents. A comment states the reason
