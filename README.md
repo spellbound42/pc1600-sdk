@@ -1,12 +1,12 @@
 # PC-1600 SDK
 
 C development for the SHARP PC-1600 with SDCC 4.2.0: a library for the ROM and beyond, startup code,
-build rules, automated tests in an emulator, three sample programs, and a curated system documentation that
+build rules, automated tests in an emulator, sample programs, and a curated system documentation that
 brings together what is known about the machine.
 
 ## Download
 
-Three programs written in C with this SDK, ready to use. Each has its own releases, their source code
+Programs written in C with this SDK, ready to use. Each has its own releases, their source code
 and tests are in this repository:
 
 | Program | Download | Source |
@@ -28,7 +28,7 @@ programmers, and probably the most complete one in a single place.
 
 The knowledge about this machine is spread over the SHARP Technical Reference, the German
 Systemhandbuch, the Service Manual and community papers. The sources overlap, contradict each other
-here and there, and leave gaps. The curated documentation condenses them into 14 topic files:
+here and there, and leave gaps. The curated documentation condenses them into topic files:
 
 - more than 200 entry points of the ROM, each linked to its detailed description
 - more than 400 addresses of the system RAM, sorted by address

@@ -4,7 +4,7 @@ Guidance for AI coding agents in this repository. Humans start with `README.md`.
 
 ## What this is
 
-C development for the SHARP PC-1600, a Z80 pocket computer from 1986: the SDK (`sdk/`), three programs
+C development for the SHARP PC-1600, a Z80 pocket computer from 1986: the SDK (`sdk/`), programs
 built with it (`projects/`), a headless emulator for the tests (`emu/`) and the system documentation
 (`docs/curated/`).
 
@@ -37,11 +37,10 @@ in `.devcontainer/` has all of it.
 emu/build.sh                               # once: fetch and build the emulator, needs network
 make -C projects/fbrowse                   # a program and the SDK
 python3 -m pytest sdk/test -n auto         # the SDK suite, builds its stubs itself
-python3 -m pytest projects/sramtest -n auto
-python3 -m pytest projects/fbrowse/test -n auto
-python3 -m pytest projects/blockdude/test -n auto
+python3 -m pytest projects/fbrowse/test -n auto    # a program suite
 ```
 
+- Each program's `README.md` names its suite and when to run it.
 - Run each suite in its own pytest call. Each has its own `conftest.py` and `pytest.ini`, a common call
   mixes them up.
 - After a change to the SDK run the SDK suite, then the suites of the programs.

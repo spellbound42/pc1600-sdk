@@ -10,7 +10,7 @@ from pathlib import Path
 
 CELLS = {".": 0, "@": 0, "+": 0, "#": 1, "&": 1, ">": 2, "'": 3}
 OCCUPIED = {1, 2, 3}
-MAX_BYTES = 152         # LEVEL_MAX_BYTES of levels.h
+MAX_BYTES = 133         # LEVEL_MAX_BYTES of levels.h
 
 
 def fail(path, text):

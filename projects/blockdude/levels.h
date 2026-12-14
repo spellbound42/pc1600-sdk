@@ -15,7 +15,7 @@
 #define CELL_DOOR       2
 #define CELL_BLOCK      3
 
-#define LEVEL_MAX_BYTES 152     // cell bytes of the largest map, 32 x 19
+#define LEVEL_MAX_BYTES 133     // cell bytes of the largest map, 28 x 19
 
 typedef struct {
     UCHAR       width;          // cells, a multiple of 4

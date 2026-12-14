@@ -1,6 +1,6 @@
 """The game view: start, rules, scrolling, BREAK."""
 
-from conftest import PLAYER_RIGHT, Level, keys, lcd_dots, passwords, screen
+from conftest import PLAYER_RIGHT, Level, keys, keys_timed, lcd_dots, passwords, screen
 
 # Solves level 1: carry the blocks to step over the walls, see levels/level01.txt
 LEVEL_1 = ("left space left space left left left space left left left left left space "
@@ -62,3 +62,11 @@ def test_5_centres_the_view_and_cursor_up_down_scroll(game):
     assert lcd_dots(keys(game, "8 8 5")) == level.dots()
     assert lcd_dots(keys(game, "up")) == level.dots(view=(view_x, view_y - 1))
     assert lcd_dots(keys(game, "down")) == level.dots(view=(view_x, view_y))
+
+
+def test_a_map_that_fits_the_view_does_not_scroll_horizontally(title):
+    level = Level(11)                   # 20 x 18, centred: view starts at (-3, ...)
+    keys_timed(title, "space p " + " ".join(passwords()[10].lower()) + " enter space")
+    assert lcd_dots(title) == level.dots()
+    assert lcd_dots(keys(title, "1")) == level.dots()
+    assert lcd_dots(keys(title, "3")) == level.dots()

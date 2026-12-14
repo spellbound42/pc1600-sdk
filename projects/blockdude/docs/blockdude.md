@@ -1,6 +1,6 @@
 # SHARP PC-1600 "Block Dude" [(by spellbound)]{.by}
 
-Puzzle game with 11 levels
+Puzzle game with 15 levels
 
 ![The game: Block Dude carries a block](images/game.png)
 
@@ -8,8 +8,7 @@ Lead Block Dude to the door of each level. He walks, climbs one step at a time a
 blocks. Put the blocks where they become steps, and think ahead: a block in the wrong place can
 close the way. Then give up and start the level again.
 
-Original game by Brandon Sterner (Detached Solutions), after Block-Man 1 by Soleau Software. The
-level layouts are not covered by the MIT License of this program.
+Original game by Brandon Sterner (Detached Solutions), after Block-Man 1 by Soleau Software.
 
 | | |
 |---|---|
@@ -65,7 +64,7 @@ The level as a small map, its number on the left. Only unlocked levels can be se
 |-----|----------|
 | 4, 6, Left, Right | Walk or turn |
 | SPACE | Pick up or put down a block |
-| 1, 3 | Scroll 6 columns left, right |
+| 1, 3 | Scroll 6 columns left, right (wide levels only) |
 | 8, 2, Up, Down | Scroll one line up, down |
 | 5 | Centre the view on Block Dude |
 | MODE | Zoom-out |

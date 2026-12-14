@@ -1,6 +1,6 @@
 # SHARP PC-1600 "Block Dude" [(by spellbound)]{.by}
 
-Puzzlespiel mit 11 Levels
+Puzzlespiel mit 15 Levels
 
 ![Das Spiel: Block Dude trägt einen Block](images/game.png)
 
@@ -8,8 +8,7 @@ Man führt Block Dude in jedem Level zur Tür. Er läuft, klettert Stufe für St
 Blöcke. Die Blöcke legt man so ab, dass sie Stufen bilden, und denkt voraus: Ein Block an der
 falschen Stelle kann den Weg versperren. Dann gibt man auf und beginnt den Level neu.
 
-Originalspiel von Brandon Sterner (Detached Solutions), nach Block-Man 1 von Soleau Software. Die
-Level-Layouts fallen nicht unter die MIT-Lizenz dieses Programms.
+Originalspiel von Brandon Sterner (Detached Solutions), nach Block-Man 1 von Soleau Software.
 
 | | |
 |---|---|
@@ -66,7 +65,7 @@ Der Level als kleine Karte, links seine Nummer. Nur freigeschaltete Levels sind 
 |-------|----------|
 | 4, 6, Links, Rechts | Laufen oder umdrehen |
 | SPACE | Block aufheben oder ablegen |
-| 1, 3 | 6 Spalten nach links, rechts scrollen |
+| 1, 3 | 6 Spalten nach links, rechts scrollen (nur breite Level) |
 | 8, 2, Hoch, Runter | Eine Zeile nach oben, unten scrollen |
 | 5 | Sicht auf Block Dude zentrieren |
 | MODE | Zoom-out |

@@ -54,15 +54,15 @@ A map whose occupied columns fit into 26 is centred on them and does not scroll 
 **Initial view:** vertically the player in screen line 2; horizontally a narrow map centred, a
 wide map with the player as close to the middle as possible. Both limited by the map edges.
 
-**Manual:** keys 1 / 3 move the view 6 columns, 8 / 2 (▲ / ▼) move it 1 line. The view may go
-one empty column or line beyond the map edge, no further: origin x −1 … max(−1, w−25),
-y −1 … max(−1, h−3). The view stays when the player moves on; the automatic rules start from it.
+**Manual:** keys 1 / 3 move the view 6 columns, only on maps that scroll horizontally; 8 / 2
+(▲ / ▼) move it 1 line. The view may go one empty column or line beyond the map edge, no
+further: origin x −1 … max(−1, w−25), y −1 … max(−1, h−3). The view stays when the player moves on; the automatic rules start from it.
 
 **Centre:** key 5 sets the view by the rule of the initial view, from the player's position.
 
 ## Levels
 
-11 levels, one text file each in `levels/`, one character per cell:
+15 levels, one text file each in `levels/`, one character per cell:
 
 | Char | Cell |
 |------|------|
@@ -75,15 +75,15 @@ y −1 … max(−1, h−3). The view stays when the player moves on; the automa
 | `&` | wall (no further meaning) |
 
 The width is a multiple of 4. The build packs the maps into C data, 2 bits per cell, 4 cells per
-byte, first cell in b7..b6. Largest map: 32 × 19 cells.
+byte, first cell in b7..b6. Largest map: 28 × 19 cells.
 
-| Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
-|-------|---|---|---|---|---|---|---|---|---|----|----|
-| W×H | 24×7 | 24×11 | 24×10 | 24×16 | 24×14 | 24×13 | 24×14 | 28×17 | 24×16 | 28×19 | 32×19 |
-| occupied columns | 20 | 22 | 19 | 24 | 22 | 21 | 24 | 27 | 20 | 27 | 29 |
+| Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|-------|---|---|---|---|---|---|---|---|---|----|----|----|----|----|----|
+| W×H | 24×7 | 24×11 | 24×10 | 24×16 | 24×14 | 24×13 | 24×14 | 28×17 | 24×16 | 28×19 | 20×18 | 28×19 | 28×19 | 28×19 | 28×19 |
+| occupied columns | 20 | 22 | 19 | 24 | 22 | 21 | 24 | 27 | 20 | 27 | 20 | 25 | 27 | 25 | 28 |
 
 The width is padded with empty columns; occupied columns are those holding a wall, block or door.
-Levels 8, 10 and 11 are wider than the view and scroll horizontally, all others do not.
+Levels 8, 10, 13 and 15 are wider than the view and scroll horizontally, all others do not.
 
 From the start, no level lets the player reach the map edge.
 

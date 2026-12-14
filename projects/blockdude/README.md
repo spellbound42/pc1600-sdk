@@ -1,7 +1,7 @@
 # blockdude
 
 Block Dude for the SHARP PC-1600, a port of the puzzle game by Brandon Sterner, in C with the SDK.
-The player carries blocks to build steps and reaches the door of each of the 11 levels.
+The player carries blocks to build steps and reaches the door of each of the 15 levels.
 
 ## Use
 

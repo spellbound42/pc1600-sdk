@@ -308,10 +308,14 @@ static void pickUpPutDown(void) {
 
 
 // Moves the view by aDx, aDy within the limits of the manual scroll: one empty column or line
-// beyond the map edge. A view already beyond the limit is not pulled back.
+// beyond the map edge. A view already beyond the limit is not pulled back. A map that fits into
+// the view horizontally does not scroll horizontally.
 static void scrollManual(SHORT8 aDx, SHORT8 aDy) {
     SHORT8  high;
 
+    if (aDx != 0 && !scrollsX) {
+        return;
+    }
     if (aDx < 0) {
         viewX = limit(viewX + aDx, -1, viewX);
     } else if (aDx > 0) {
