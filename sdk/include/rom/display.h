@@ -15,6 +15,7 @@
 #define LCD_LINES           4   // character mode: lines, Y 0-3
 #define LCD_COLUMNS         26  // character mode: columns, X 0-25
 #define LCD_COLUMNS_WIDE    40  // [SH] columns after LWIDTH with b0 set
+#define LCD_LINE_SIZE       156 // bytes of a screen line, one per dot column, b0 = top dot (SAVELCD, LOADLCD)
 
 #define STR_TERM    0           // string end code for PRTASTR
 
@@ -80,7 +81,7 @@ void DWNSCRL(void);
 void INS1LN(UCHAR aLine);
 void ERS1LN(UCHAR aLine);
 
-// Save or load one screen line, 156 bytes.
+// Save or load one screen line, LCD_LINE_SIZE bytes.
 void SAVELCD(UCHAR aLine, BYTE *aBuffer);
 void LOADLCD(UCHAR aLine, const BYTE *aBuffer);
 

@@ -1,18 +1,19 @@
 # PC-1600 SDK
 
 C development for the SHARP PC-1600 with SDCC 4.2.0: a library for the ROM and beyond, startup code,
-build rules, automated tests in an emulator, two sample programs, and a curated system documentation that
+build rules, automated tests in an emulator, three sample programs, and a curated system documentation that
 brings together what is known about the machine.
 
 ## Download
 
-Two programs written in C with this SDK, ready to use. Each has its own releases, their source code
+Three programs written in C with this SDK, ready to use. Each has its own releases, their source code
 and tests are in this repository:
 
 | Program | Download | Source |
 |---------|----------|--------|
 | `SRAMTEST.BIN`: non invasive test of a RAM module in S2 | [sramtest releases](https://github.com/spellbound42/pc1600-sdk/releases?q=sramtest&expanded=true) | [`projects/sramtest/`](projects/sramtest/) |
 | `FB.BIN`, `FBD.BIN`: two-pane file browser for S2, S3 and X | [fbrowse releases](https://github.com/spellbound42/pc1600-sdk/releases?q=fbrowse&expanded=true) | [`projects/fbrowse/`](projects/fbrowse/) |
+| `BLOCKDUD.BIN`: the puzzle game Block Dude | [blockdude releases](https://github.com/spellbound42/pc1600-sdk/releases?q=blockdude&expanded=true) | [`projects/blockdude/`](projects/blockdude/) |
 
 Take the newest release of the program and download the zip under "Assets". It holds the program, its
 manual as PDF and the license. How to start a program is described in its manual.
@@ -51,6 +52,7 @@ instead of guesses.
 | [`sdk/`](sdk/README.md) | Library `libpc1600.lib` (ROM layer and util layer), startup code, host tool `makePC1600`, build rules, test suite |
 | [`projects/sramtest/`](projects/sramtest/README.md) | `SRAMTEST.BIN`, non invasive test of RAM modules of 32 KB and more in S2 |
 | [`projects/fbrowse/`](projects/fbrowse/README.md) | `FB.BIN`, file browser, the sample application of the SDK |
+| [`projects/blockdude/`](projects/blockdude/README.md) | `BLOCKDUD.BIN`, the puzzle game Block Dude: fast screen output, ticks and key input for games |
 | [`emu/`](emu/README.md) | Fetches and builds the headless emulator for the test suites |
 | [`docs/curated/`](docs/curated/README.md) | The system documentation |
 
@@ -78,6 +80,7 @@ PC-1600 emulator with a pytest driver. `emu/build.sh` fetches it, it is not part
 
 ## License
 
-MIT, see [`LICENSE`](LICENSE).
+MIT, see [`LICENSE`](LICENSE). Exception: the level layouts of Block Dude stay with the creators of the
+original game, see [`projects/blockdude/LICENSE`](projects/blockdude/LICENSE).
 
 SHARP and PC-1600 are trademarks of SHARP Corporation. This project is not affiliated with SHARP.

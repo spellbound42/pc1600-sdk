@@ -1,0 +1,5 @@
+/* Overrides for the German edition, loaded after manual.css: the longer text needs a smaller
+   font and smaller screenshots to stay on 2 pages. */
+body { font-size: 9pt; }
+img { width: 58mm; }
+.shots img { width: 58mm; }

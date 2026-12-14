@@ -11,7 +11,7 @@ HOSTCC   = gcc
 
 BUILD    = build
 ROM      = display graphics keyboard memory file ramdisk timer beep serial bankcall power
-UTIL     = console input system memory file format
+UTIL     = console input system memory file format lcd timer
 HEADERS  = $(wildcard include/*.h include/*/*.h)
 OBJECTS  =
 CHECKS   =

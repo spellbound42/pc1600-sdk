@@ -7,6 +7,11 @@
 ;  For typed input use KEYGET. Do not mix both in one dialog.
 ;  No auto power-off and no timeout while waiting.
 ;
+;  For games: KEYDIRECT tells which key is held, sdkGetKeyDown and
+;  sdkWaitKeyDown which key went down. All functions of this module share one
+;  state, whether all keys were up since the last key they returned, so they
+;  can be mixed: a key counts once, whichever function returned it.
+;
 ;  BREAK: KEYDIRECT gives KEY_BREAK only for BREAK alone. BREAK together with
 ;  another key gives KEY_NONE. BREAK also sets a latch (b1 of port &1B) on the
 ;  press edge, which stays set after the release. sdkWaitKeyRelease clears it
@@ -38,5 +43,16 @@ UCHAR sdkWaitKeyPress(const UCHAR *aKeys);
 // ANSWER_YES, ANSWER_NO or ANSWER_BREAK on key down, as sdkWaitKeyPress. Ignores all other keys.
 // The caller decides what BREAK means: abort, N, or ask again.
 UCHAR sdkAskYesNo(void);
+
+// A key that went down: its key code while it is down, KEY_NONE if there is none. Does not wait.
+// A key counts once, and only after all keys were up: a held key and a key held from before the
+// start of the program give KEY_NONE. Unlike sdkWaitKeyPress, a key pressed after all keys were
+// up counts even if it went down before the call. Call sdkWaitKeyRelease before returning to BASIC
+// or using KEYGET, as for sdkWaitKeyPress.
+UCHAR sdkGetKeyDown(void);
+
+// Waits for a key that goes down, as sdkGetKeyDown, but at most aTicks ticks (sdkTicks), 0 = one
+// look. Result: the key code while the key is down, KEY_NONE after the time. Needs sdkStartTicks.
+UCHAR sdkWaitKeyDown(UCHAR aTicks);
 
 #endif

@@ -1,4 +1,4 @@
-"""util/input: waiting for key state, release, a key of a set and Y/N answers."""
+"""util/input: waiting for key state, release, a key of a set, Y/N answers and keys that go down."""
 
 import pytest
 
@@ -213,3 +213,127 @@ def test_ask_held_answer_does_not_answer_again(agent):
     agent.finish_call()
     assert agent.ret_byte == ANSWER_NO
     agent.machine.send("key-up n")
+
+
+# ── sdkGetKeyDown ──────────────────────────────────────────────────────
+
+def get(agent):
+    agent.call("sdkGetKeyDown")
+    return agent.ret_byte
+
+
+def test_get_no_key(agent):
+    assert get(agent) == KEY_NONE
+
+
+def test_get_key_held_from_the_start_does_not_count(agent):
+    """The state starts as not released: a key held since the CALL counts only after a release."""
+    down(agent, "a")
+    assert get(agent) == KEY_NONE
+    up(agent, "a")
+    assert get(agent) == KEY_NONE
+    down(agent, "a")
+    assert get(agent) == ord("A")
+    agent.machine.send("key-up a")
+
+
+def test_get_counts_a_key_once(agent):
+    assert get(agent) == KEY_NONE
+    down(agent, "b")
+    assert get(agent) == ord("B")
+    assert get(agent) == KEY_NONE                             # still down
+    up(agent, "b")
+    assert get(agent) == KEY_NONE
+    down(agent, "b")
+    assert get(agent) == ord("B")
+    agent.machine.send("key-up b")
+
+
+def test_get_key_pressed_before_the_call(agent):
+    """Unlike sdkWaitKeyPress: a key that went down after a release counts, even before the call."""
+    assert get(agent) == KEY_NONE
+    agent.machine.send("key-down c")
+    agent.idle(0.3)
+    assert get(agent) == ord("C")
+    agent.machine.send("key-up c")
+
+
+def test_get_after_wait_key_release(agent):
+    agent.call("sdkWaitKeyRelease")
+    down(agent, "d")
+    assert get(agent) == ord("D")
+    agent.machine.send("key-up d")
+
+
+def test_get_after_wait_key_press_does_not_count_again(agent):
+    """The functions share one state: the key sdkWaitKeyPress returned does not count again."""
+    start(agent, "sdkWaitKeyPress")
+    down(agent, "b")
+    agent.finish_call()
+    assert agent.ret_byte == ord("B")
+    assert get(agent) == KEY_NONE
+    up(agent, "b")
+    assert get(agent) == KEY_NONE
+    down(agent, "e")
+    assert get(agent) == ord("E")
+    agent.machine.send("key-up e")
+
+
+def test_get_break(agent):
+    assert get(agent) == KEY_NONE
+    down(agent, "break")
+    assert get(agent) == KEY_BREAK
+    agent.machine.send("key-up break")
+
+
+# ── sdkWaitKeyDown ─────────────────────────────────────────────────────
+
+def test_wait_down_times_out(agent):
+    agent.call("sdkStartTicks")
+    agent.start_call("sdkWaitKeyDown", "B", 32)               # 0.5 s
+    wait(agent, 0.3)
+    assert waiting(agent)
+    wait(agent, 0.4)
+    assert not waiting(agent)
+    agent.finish_call()
+    assert agent.ret_byte == KEY_NONE
+
+
+def test_wait_down_returns_the_key(agent):
+    agent.call("sdkStartTicks")
+    assert get(agent) == KEY_NONE
+    agent.start_call("sdkWaitKeyDown", "B", 255)
+    wait(agent, 0.3)
+    assert waiting(agent)
+    down(agent, "f")
+    assert not waiting(agent)                                 # returned before the release
+    agent.finish_call()
+    assert agent.ret_byte == ord("F")
+    agent.machine.send("key-up f")
+
+
+def test_wait_down_zero_looks_once(agent):
+    agent.call("sdkStartTicks")
+    agent.call("sdkWaitKeyDown", "B", 0)
+    assert agent.ret_byte == KEY_NONE
+    down(agent, "g")
+    agent.call("sdkWaitKeyDown", "B", 0)
+    assert agent.ret_byte == ord("G")
+    agent.machine.send("key-up g")
+
+
+def test_wait_down_held_key_does_not_count(agent):
+    """A key returned by sdkWaitKeyPress and still held does not end sdkWaitKeyDown."""
+    agent.call("sdkStartTicks")
+    start(agent, "sdkWaitKeyPress")
+    down(agent, "h")
+    agent.finish_call()
+    agent.start_call("sdkWaitKeyDown", "B", 255)
+    wait(agent, 0.3)
+    assert waiting(agent)
+    up(agent, "h")
+    assert waiting(agent)
+    down(agent, "j")
+    agent.finish_call()
+    assert agent.ret_byte == ord("J")
+    agent.machine.send("key-up j")
