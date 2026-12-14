@@ -139,7 +139,9 @@ calcu-testkit 1.0.0, harness protocol 1.0:
 | util/file | 36 | |
 | util/system | 3 | |
 | util/console | 18 | `printf` only with `%u` and `%s`; `sdkPrintLine` with the PC-1500 font (header: normal matrix only) |
-| util/input | 16 | BREAK together with another key (`KEY_NONE`, as `KEYDIRECT` does it); the auto power-off that does not happen while waiting |
+| util/input | 27 | BREAK together with another key (`KEY_NONE`, as `KEYDIRECT` does it); the auto power-off that does not happen while waiting |
+| util/lcd | 19 | the speed (no exact timing); the lock against the interrupt only by sampling at 1/64 s |
+| util/timer | 8 | the tick rate only to ±2 ticks per second; a program outside page 3 (header condition) |
 | util/memory | 28 | `sdkReadSlotRAMKB` with a program module in RAM (header: the program part counts); `sdkDetectVBanks` on a module that mirrors from a vBank other than 0 or does not store above its capacity (header conditions), on ROM or an empty slot in S2 (header: check with `sdkIsWritableRAM` first) |
 
 A test file can plug modules: `MACHINE = {"slot_2": "CE-1600M"}` is passed to the machine. Neutral

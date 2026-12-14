@@ -4,7 +4,7 @@ Guidance for AI coding agents in this repository. Humans start with `README.md`.
 
 ## What this is
 
-C development for the SHARP PC-1600, a Z80 pocket computer from 1986: the SDK (`sdk/`), two programs
+C development for the SHARP PC-1600, a Z80 pocket computer from 1986: the SDK (`sdk/`), three programs
 built with it (`projects/`), a headless emulator for the tests (`emu/`) and the system documentation
 (`docs/curated/`).
 
@@ -13,6 +13,7 @@ built with it (`projects/`), a headless emulator for the tests (`emu/`) and the 
 | `sdk/` | `libpc1600.lib` (ROM layer and util layer), `crt0.s`, host tool `makePC1600`, `mk/pc1600.mk`, test suite |
 | `projects/sramtest/` | `SRAMTEST.BIN`, test of a RAM module in slot S2 |
 | `projects/fbrowse/` | `FB.BIN`, `FBD.BIN`, two-pane file browser, the sample application of the SDK |
+| `projects/blockdude/` | `BLOCKDUD.BIN`, the puzzle game Block Dude, sample of a game with the SDK |
 | `emu/` | `build.sh` fetches and builds the emulator Calc-U-1600 into `emu/src/`, neutral memory cards |
 | `docs/curated/` | System documentation: memory map, ports, system RAM, entry points, IOCS, file formats, BASIC |
 
@@ -39,6 +40,7 @@ make -C projects/fbrowse                   # a program and the SDK
 python3 -m pytest sdk/test -n auto         # the SDK suite, builds its stubs itself
 python3 -m pytest projects/sramtest -n auto
 python3 -m pytest projects/fbrowse/test -n auto
+python3 -m pytest projects/blockdude/test -n auto
 ```
 
 - Run each suite in its own pytest call. Each has its own `conftest.py` and `pytest.ini`, a common call
@@ -53,6 +55,8 @@ python3 -m pytest projects/fbrowse/test -n auto
   Each ROM wrapper covers one documented ROM routine and carries its name.
 - The SDK and `docs/curated/` name no program, neither by name nor by path. Programs build on them, never
   the other way round.
+- A project with its own `LICENSE` may exclude content from the MIT License. Read it before you copy
+  anything from that project, and never relicense excluded content.
 - Programs do not refer to each other. Code moves from a program into the SDK when it is clearly general
   or a second program needs it.
 - Code and tests do not cite requirement IDs or sections of design documents. A comment states the reason

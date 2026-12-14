@@ -11,7 +11,7 @@ C development kit for the SHARP PC-1600 with SDCC 4.2.0 for Z80.
 | `include/rom/` | ROM layer: `entry`, `sysram`, `ports`, `keys`, `memmap`, one header per module |
 | `include/util/` | Util layer: one header per module |
 | `src/rom/` | ROM layer: `display`, `graphics`, `keyboard`, `memory`, `file`, `ramdisk`, `timer`, `beep`, `serial`, `bankcall`, `power` |
-| `src/util/` | Util layer: `console`, `input`, `system`, `memory`, `file`, `format` |
+| `src/util/` | Util layer: `console`, `input`, `system`, `memory`, `file`, `format`, `lcd`, `timer` |
 | `crt/crt0.s` | Startup code, not part of the library |
 | `tools/makePC1600.c` | Host tool, turns `.ihx` into a PC-1600 `.BIN` |
 | `mk/pc1600.mk` | Build rules for projects |
@@ -96,6 +96,10 @@ Scope:
 
 - The util layer builds on the ROM layer and on other util functions. It holds nothing the ROM already
   does.
+- Exception: a util function may replace a ROM routine where a measurement on the hardware shows a gain
+  in speed that programs need, such as full screen updates in games. It keeps the interface of the ROM
+  routine as far as C allows, and its header comment names the routine and the measurement
+  (`sdkLoadLcdLine`: `LOADLCD`).
 - C first. Assembler where C cannot do it (linker symbols, register interfaces, `__naked`) or where a
   measurement shows the gain in size or speed. The comment of the function gives the reason
   (`// Assembler: …`).
@@ -196,14 +200,15 @@ Rules:
 
 ## Key input
 
-| | `KEYGET` | `KEYDIRECT`, `sdkWaitKeyPress`, `sdkAskYesNo` |
-|---|---|---|
-| Question | What was typed? | What is down right now? |
-| Source | Key buffer | Key scan, clears the key buffer |
-| Type ahead | Kept | Lost |
-| SHIFT, SML, KBII | Converted | Not converted |
-| Waiting | About 10 minutes, then timeout and auto power-off | No limit |
-| Use for | Text, menus | Confirmations, games |
+| | `KEYGET` | `sdkWaitKeyPress`, `sdkAskYesNo` | `KEYDIRECT`, `sdkGetKeyDown`, `sdkWaitKeyDown` |
+|---|---|---|---|
+| Question | What was typed? | Which key is pressed now? | Which key is held, which went down? |
+| Source | Key buffer | Key scan, clears the key buffer | Key scan, clears the key buffer |
+| Type ahead | Kept | Lost | Lost |
+| Key down before the call | – | Does not count | Counts once all keys were up before (`sdkGetKeyDown`, `sdkWaitKeyDown`) |
+| SHIFT, SML, KBII | Converted | Not converted | Not converted |
+| Waiting | About 10 minutes, then timeout and auto power-off | No limit | None, or up to 255 ticks (`sdkWaitKeyDown`) |
+| Use for | Text, menus | Confirmations | Games: `KEYDIRECT` for held keys, the others for keys that go down |
 
 Rules:
 
@@ -213,6 +218,9 @@ Rules:
 - `sdkWaitKeyRelease` clears the BREAK latch, so a BREAK pressed before a question cannot answer it.
 - `sdkWaitKeyPress` and `sdkAskYesNo` act on key down, so the program reacts at once. They wait for the
   release first, so a key held from before, such as the answer to the last question, cannot answer.
+- The util functions on `KEYDIRECT` share one state, whether all keys were up since the last key
+  they returned. They can be mixed: a key counts once, whichever of them returned it.
+- `sdkWaitKeyDown` counts its time in `sdkTicks`, so `sdkStartTicks` must run first.
 - Call `sdkWaitKeyRelease` where control leaves these functions: before the program returns to BASIC
   and before `KEYGET`. A key or a BREAK latch left over would reach them.
 - Typed input calls `KEYGET` directly, there is no util wrapper for it.

@@ -65,6 +65,17 @@
 #define CRSRT       0xF067      // cursor type: &00 off, &01 underline, &02 square, &03 space
 #define CBLCTR      0xF068      // cursor blink counter
 
+#define LCDWK2_NO_IRQ   0x02    // LCDWK2 b1: the interrupt leaves the LCD alone (cursor blink)
+
+// --- User interrupt 2, the 1/64 s timer (TR 3.4.1 p.59-60, SH B3 p.13-14) ---
+
+#define USRINT2_MASK    0xF0B7  // SDK name, TR 3.4.1 p.60: high byte of ROM interrupt mask 2
+#define USRINT2_BANK    0xF0BC  // SDK name, TR 3.4.1 p.60: bank of the handler, OR USRINT_ACTIVE
+#define USRINT2_ADDR    0xF0BD  // SDK name, TR 3.4.1 p.60: address of the handler, 2 bytes
+
+#define USRINT2_ON      0x80    // USRINT2_MASK b7: user interrupt 2 on
+#define USRINT_ACTIVE   0xC0    // bank byte of a user interrupt: b7 and b6 set (SH B3 p.14)
+
 // --- Keyboard (TR 3.2.2 p.37, SH E7 p.99) ---
 
 #define KEYWK1      0xF079      // b7 no code conversion, b2 repeat on, b1 click on, b0 no key scan

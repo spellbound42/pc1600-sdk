@@ -6,7 +6,7 @@
 ;  and system RAM addresses. Wrappers carry the name of the ROM routine and
 ;  use the SDCC default calling convention sdcccall(1).
 ;  Util layer: plain C on top of the ROM layer, named sdk plus CamelCase. Nothing
-;  the ROM already does.
+;  the ROM already does, unless a measurement shows a needed gain in speed.
 --------------------------------------------------------------------------*/
 
 #ifndef __PC1600_included
@@ -39,5 +39,7 @@
 #include "util/memory.h"
 #include "util/file.h"
 #include "util/format.h"
+#include "util/lcd.h"
+#include "util/timer.h"
 
 #endif

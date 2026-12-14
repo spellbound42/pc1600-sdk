@@ -35,6 +35,7 @@
 #define PEEK8(addr)         (*(volatile unsigned char *)(addr))            // read byte from addr
 #define POKE8(addr, value)  (*(volatile unsigned char *)(addr) = (value))  // write byte to addr
 #define PEEK16(addr)        (*(volatile unsigned int *)(addr))             // read 16 bit word from addr
+#define POKE16(addr, value) (*(volatile unsigned int *)(addr) = (value))   // write 16 bit word to addr
 
 // --- Interrupts ---
 
