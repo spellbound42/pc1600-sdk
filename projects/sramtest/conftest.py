@@ -1,1 +1,1 @@
-pytest_plugins = ["calcu_pytest"]
+pytest_plugins = ["calcu_testkit"]

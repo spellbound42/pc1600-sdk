@@ -2,7 +2,7 @@
 
 import pytest
 
-from calcu_machine import MachineError
+from calcu_testkit import MachineError
 
 RESUME = 0xFA08                         # &A5 × 4 while off: power-on without reset (#0,&07E6)
 APO_CHECK = 0xF0CB                      # bank, address of the auto power-off check (TR 3.5.2 p.64)

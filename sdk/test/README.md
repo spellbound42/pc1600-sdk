@@ -1,6 +1,6 @@
 # PC-1600 SDK test suite
 
-Regression safety net for `libpc1600.lib`, run on the emulator (`emu/`, calc-u driver).
+Regression safety net for `libpc1600.lib`, run on the emulator (`emu/`, driver `calcu-testkit`).
 
 ```
 make -C sdk/test                       # build all stubs (optional, see below)
@@ -96,8 +96,6 @@ missing stub fails with a hint. `sdkcall.py` also refuses a stub whose code reac
 
 ## Driver mechanics
 
-calc-u 0.9.1:
-
 - Debug target is `SC7852`, memory space `memory`. The session has methods for `peek`, `poke`,
   `expect_memory`, `registers`, `step`, `resume`, `run_to`, `save_state`, `restore_state`.
 - A call while paused at `agentReady` is `poke` (mailbox), `run_to(agentReady)`: `run_to` runs a
@@ -159,4 +157,6 @@ Grows per module.
 - Power off and auto power off
 - exact timing (timer, beep duration)
 - electrical behaviour of RS-232C, handshake on hardware
-- whatever the emulator does not model (open points in `emu/README.md`)
+- whatever the emulator does not model
+- `SWRT` with a single `F` nibble in a field: the emulator keeps the whole field, the Technical Reference
+  only that nibble. Not measured on the hardware. The test uses whole `&FF` fields, they hold either way.

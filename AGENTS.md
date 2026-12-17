@@ -35,6 +35,7 @@ in `.devcontainer/` has all of it.
 
 ```sh
 emu/build.sh                               # once: fetch and build the emulator, needs network
+export CALCU="$PWD/emu/src/build/tools/library/harness/cli/calcu"    # not in the dev container
 make -C projects/fbrowse                   # a program and the SDK
 python3 -m pytest sdk/test -n auto         # the SDK suite, builds its stubs itself
 python3 -m pytest projects/fbrowse/test -n auto    # a program suite

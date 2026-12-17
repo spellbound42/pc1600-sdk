@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-pytest_plugins = ["calcu_pytest"]
+pytest_plugins = ["calcu_testkit"]
 
 PROJECT = Path(__file__).resolve().parents[1]
 BINARY = PROJECT / "BLOCKDUD.BIN"

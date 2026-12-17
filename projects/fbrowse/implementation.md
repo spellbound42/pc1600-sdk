@@ -65,7 +65,7 @@ projects/fbrowse/
 
 The suite is part of the sample: lean and readable without tool support.
 
-- Integration tests in the emulator, on the calc-u driver. No component tests.
+- Integration tests in the emulator, on the driver `calcu-testkit`. No component tests.
 - Each test is a short operating story: prepare the devices, start FB, press keys, check the
   result. 5 to 15 lines, readable without comments.
 - Checks on two levels:
