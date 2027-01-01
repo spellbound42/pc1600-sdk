@@ -34,7 +34,7 @@ def test_game(game):
 
 
 def test_zoom(game):
-    keys(game, LEVEL_1 + " space")
+    keys(game, LEVEL_1 + " enter")
     png(door_shown(keys_timed(game, "mode"), Level(2).zoom_dots()), "zoom")
 
 

@@ -8,11 +8,13 @@
 // TRUE: no key was down at the last look of a function of this module, so the next key down is
 // new. Shared by all functions of the module, so they can be mixed. Starts FALSE: a key held at
 // the start of the program, such as ENTER of the CALL, is not new.
-extern BOOL pc1600_keyReleased;
+extern BOOL _sdkKeyReleased;
+
+BOOL _sdkIsKeyIn(UCHAR aKey, const UCHAR *aKeys);
 
 
-#ifdef L_pc1600_keyReleased
-BOOL pc1600_keyReleased;
+#ifdef L__sdkKeyReleased
+BOOL _sdkKeyReleased;
 #endif
 
 
@@ -20,7 +22,7 @@ BOOL pc1600_keyReleased;
 void sdkWaitKeyRelease(void) {
     while (KEYDIRECT() != KEY_NONE) {
     }
-    pc1600_keyReleased = TRUE;
+    _sdkKeyReleased = TRUE;
     if (BREAKCHK()) {
         BREAKRESET();
     }
@@ -28,8 +30,12 @@ void sdkWaitKeyRelease(void) {
 #endif
 
 
-#ifdef L_sdkWaitKeyPress
-static BOOL isIn(UCHAR aKey, const UCHAR *aKeys) {
+#ifdef L__sdkIsKeyIn
+// Also used by util/controls. NULL holds every key.
+BOOL _sdkIsKeyIn(UCHAR aKey, const UCHAR *aKeys) {
+    if (aKeys == NULL) {
+        return TRUE;
+    }
     for (; *aKeys != KEY_NONE; aKeys++) {
         if (*aKeys == aKey) {
             return TRUE;
@@ -37,16 +43,18 @@ static BOOL isIn(UCHAR aKey, const UCHAR *aKeys) {
     }
     return FALSE;
 }
+#endif
 
 
+#ifdef L_sdkWaitKeyPress
 UCHAR sdkWaitKeyPress(const UCHAR *aKeys) {
     UCHAR key;
 
     sdkWaitKeyRelease();
     for (;;) {
         key = KEYDIRECT();
-        if (key != KEY_NONE && (aKeys == NULL || isIn(key, aKeys))) {
-            pc1600_keyReleased = FALSE;
+        if (key != KEY_NONE && _sdkIsKeyIn(key, aKeys)) {
+            _sdkKeyReleased = FALSE;
             return key;
         }
     }
@@ -76,9 +84,9 @@ UCHAR sdkGetKeyDown(void) {
     UCHAR key = KEYDIRECT();
 
     if (key == KEY_NONE) {
-        pc1600_keyReleased = TRUE;
-    } else if (pc1600_keyReleased) {
-        pc1600_keyReleased = FALSE;
+        _sdkKeyReleased = TRUE;
+    } else if (_sdkKeyReleased) {
+        _sdkKeyReleased = FALSE;
         return key;
     }
     return KEY_NONE;

@@ -182,4 +182,4 @@ def title(make_machine):
 @pytest.fixture
 def game(title):
     """BLOCKDUD in level 1: from the title through the level select."""
-    return keys(keys_timed(title, "space"), "space")
+    return keys(keys_timed(title, "space"), "enter")

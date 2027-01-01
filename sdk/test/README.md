@@ -22,8 +22,8 @@ the stubs of the run: `up to date` or the rebuilt ones.
 3. **ROM layer:** tests check the wrapper contract, not the ROM: parameters arrive, the result and
    flags map to the documented return value (BOOL rule of the SDK README), documented state is kept.
    The ROM behaviour itself is the emulator's business.
-4. **Util layer:** tests check the behaviour, including limits and invalid input. This layer grows,
-   its tests grow with it.
+4. **Util, game and engine2d layer:** tests check the behaviour, including limits and invalid input. These layers grow,
+   their tests grow with them.
 5. **One stub per SDK module**, linked against `libpc1600.lib` like a real program: `crt0` first,
    loaded at `&D000`, started with `CALL` from BASIC.
 6. **One snapshot per stub:** one machine per test file boots the stub, runs it to `agentReady` and
@@ -79,20 +79,25 @@ test/
   Makefile                   builds all stubs
   pytest.ini, conftest.py    fixtures: one machine per test file, restore per test
   sdkcall.py                 Agent: start, call, buf access, results, address(symbol)
+  ports.py                   simulated input ports the emulator does not have
   files.py                   helpers for stubs with the file thunks (FCB, records, search)
   agent/agent.h, agent.c     call block, agent loop, agentReady
   agent/stub.mk              build rules for the stubs (STUB.BIN, &D000, data at &E800)
   rom/<module>/stub.c, Makefile, test_<module>.py
   rom/file/thunks.h          file thunks, also included by rom/ramdisk to look at the disk
   util/<module>/stub.c, Makefile, test_<module>.py, test_util_<module>.py if rom/<module> exists
+  game/<module>/stub.c, Makefile, test_<module>.py
+  engine2d/<module>/stub.c, Makefile, test_<module>.py
+  engine2d/game.h            groups, objects and types of these stubs, a dependency in their Makefiles
+  objects.py                 the same objects and types for the tests
   util/memory/vbankcheck.py   checks shared by one test file per RAM card (MACHINE is per file)
 ```
 
 A new module: create the directory with `stub.c` (thunks, `main` calls `agentRun()`), a `Makefile`
 with the single line `include ../../agent/stub.mk` and `test_<module>.py`. `test/Makefile` finds it.
 
-`STUB.BIN` and `build/` are build output and stay out of git (`.gitignore`). pytest does not build: a
-missing stub fails with a hint. `sdkcall.py` also refuses a stub whose code reaches `DATA_LOC`.
+`STUB.BIN` and `build/` are build output and stay out of git (`.gitignore`). `sdkcall.py` refuses a stub
+whose code reaches `DATA_LOC`.
 
 ## Driver mechanics
 
@@ -122,7 +127,7 @@ missing stub fails with a hint. `sdkcall.py` also refuses a stub whose code reac
 
 | Module | Tests | Gaps |
 |---|---|---|
-| rom/keyboard | 24 | `KEYGET` forced return by setting `&F07A` b4 (real `ALARM$` in rom/timer); `KEYAUX` sub-CPU only as the emulator does it (FALSE) |
+| rom/keyboard | 93 | the OFF key in the matrix only by its place in the table; `KEYGET` forced return by setting `&F07A` b4 (real `ALARM$` in rom/timer); `KEYAUX` sub-CPU only as the emulator does it (FALSE) |
 | rom/serial | 36 | COM2 (SIO): the harness feeds and captures only the RS-232C port; parity and framing errors; BREAK key during send and receive; `CERCV` signals |
 | rom/timer | 30 | `SKEYCHK`, `SKEYGET` (no external keyboard in the emulator); `SINIT` 1 and 2; power-on by wakeup or CI; tones of `SBEEP` and the alarms |
 | rom/beep | 17 | the tone itself (the emulator generates none): only durations and the bits of port `&18` |
@@ -138,14 +143,29 @@ missing stub fails with a hint. `sdkcall.py` also refuses a stub whose code reac
 | util/system | 3 | |
 | util/console | 18 | `printf` only with `%u` and `%s`; `sdkPrintLine` with the PC-1500 font (header: normal matrix only) |
 | util/input | 27 | BREAK together with another key (`KEY_NONE`, as `KEYDIRECT` does it); the auto power-off that does not happen while waiting |
-| util/lcd | 19 | the speed (no exact timing); the lock against the interrupt only by sampling at 1/64 s |
-| util/timer | 8 | the tick rate only to ±2 ticks per second; a program outside page 3 (header condition) |
+| util/lcd | 82 | the speed (no exact timing); the emulator takes bytes while a driver is busy: only the busy test before each write is checked; the lock against the interrupt only by sampling at 1/64 s |
+| util/timer | 16 | the tick rate only to ±2 ticks per second; a program in slot 2 (header condition) |
+| util/gamepad | 10 | the ports of the module: the emulator has none, `ports.py` patches the reads |
+| util/controls | 84 | as util/gamepad; the time of a poll |
+| util/sound | 49 | the pitch only to a few percent, from the audio of the emulator |
+| util/random | 11 | how random the numbers are: only the sequence and its period |
 | util/memory | 28 | `sdkReadSlotRAMKB` with a program module in RAM (header: the program part counts); `sdkDetectVBanks` on a module that mirrors from a vBank other than 0 or does not store above its capacity (header conditions), on ROM or an empty slot in S2 (header: check with `sdkIsWritableRAM` first) |
+| game/sprite | 197 | the speed |
+| game/scrollring | 160 | the speed |
+| game/tilemap | 27 | the speed |
+| game/frame | 17 | the gamepad, tested with util/controls |
+| engine2d/engine | 101 | the speed; sound during a run (tested with game/frame); a scrolling background |
+| engine2d/breakable | 19 | |
+| engine2d/edges | 16 | |
+| engine2d/spawning | 16 | the clock beyond 65536 frames |
+| engine2d/motion | 25 | |
+| engine2d/bouncing | 81 | the speed; more than 7 objects in the group |
 
 A test file can plug modules: `MACHINE = {"slot_2": "CE-1600M"}` is passed to the machine. Neutral
 cards of `emu/cards` go by `$emu/<name>.module.yaml`. `prepare(machine)` in a test file runs in BASIC
 before the stub is loaded, e.g. `files.format_ram_disk`. Data larger than `buf`, such as an FCB, is a
-global array of the stub, found with `agent.address(name)`. The snapshot covers the module content,
+global array of the stub, found with `agent.address(name)`. The data of a stub must end below `&F000`, where the system
+RAM begins. The snapshot covers the module content,
 so every test starts with the disk as `prepare` left it.
 `PROGRAM = True` starts the stub from line 10 of a BASIC program (`10 CALL &D000`, entered in PRO
 mode, then `RUN`) instead of a direct `CALL`.

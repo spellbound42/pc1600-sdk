@@ -3,8 +3,8 @@
 ;  (c) spellbound
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_memmap_included
-#define __pc1600_memmap_included
+#ifndef __sdk_memmap_included
+#define __sdk_memmap_included
 
 #define S2_SLOT         2       // slot number of S2
 #define S2_PAGE         2       // page 2 shows slot 2 in banks 2 and 3

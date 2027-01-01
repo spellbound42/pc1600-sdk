@@ -7,13 +7,13 @@
 #include "PC1600.h"
 
 // *aValue / 10 into *aValue. Result: the remainder 0-9.
-UCHAR pc1600_divideBy10(ULONG32 *aValue);
+UCHAR _sdkDivideBy10(ULONG32 *aValue);
 
 
-#ifdef L_pc1600_divideBy10
+#ifdef L__sdkDivideBy10
 // Assembler: the 32 bit division and modulo of SDCC take about 265 bytes, this loop 28. Long
 // division bit by bit from the highest byte down, the remainder stays below 20.
-UCHAR pc1600_divideBy10(ULONG32 *aValue) __naked {
+UCHAR _sdkDivideBy10(ULONG32 *aValue) __naked {
     aValue;
     __asm
     ld      de, #3
@@ -108,7 +108,7 @@ CHAR *sdkUlongToDec(CHAR *aBuf, ULONG32 aValue, USHORT8 aWidth) {
         return aBuf;
     }
     do {
-        aBuf[--i] = '0' + pc1600_divideBy10(&aValue);
+        aBuf[--i] = '0' + _sdkDivideBy10(&aValue);
     } while (aValue != 0 && i != 0);
 
     if (aValue != 0) {
@@ -175,7 +175,7 @@ CHAR *sdkUlongToDecGrouped(CHAR *aBuf, ULONG32 aValue, USHORT8 aWidth, CHAR aSep
                 break;
             }
         }
-        aBuf[--i] = '0' + pc1600_divideBy10(&aValue);
+        aBuf[--i] = '0' + _sdkDivideBy10(&aValue);
         digits++;
     } while (aValue != 0 && i != 0);
 

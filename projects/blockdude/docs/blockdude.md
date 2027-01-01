@@ -14,7 +14,7 @@ Original game by Brandon Sterner (Detached Solutions), after Block-Man 1 by Sole
 |---|---|
 | Start | `BLOAD"__:BLOCKDUD.BIN"`, from any device, `COM1:` too. The game starts at once |
 | Start again | `CALL &C0C5` |
-| Needs | nothing |
+| Needs | nothing. Optional: gamepad on a MEP r4, see 4 |
 
 > **IMPORTANT**
 >
@@ -39,48 +39,23 @@ Original game by Brandon Sterner (Detached Solutions), after Block-Man 1 by Sole
 ![Zoom-out: the whole width of the level](images/zoom.png)
 :::
 
-### Title
+- **Title:** any key leads to the level select, only BREAK ends the program, back to BASIC.
+- **Level select:** the level as a small map, its number on the left. Only unlocked levels can be selected.
+- **Game:** the view follows Block Dude only as far as needed. A view set with 1, 3, 8 or 2 stays as long as he can be seen.
+- **Zoom-out:** the whole width of the level in small tiles, the door blinks.
+- **Between the levels:** the screen shows the next level. After the last level ENTER and BREAK lead to the level select.
 
-| Key | Function |
-|-----|----------|
-| any key | To the level select |
-| BREAK | End, back to BASIC |
-
-### Level select
-
-The level as a small map, its number on the left. Only unlocked levels can be selected.
-
-| Key | Function |
-|-----|----------|
-| 4, 6, Left, Right | Previous, next level |
-| 8, 2, Up, Down | Scroll the map |
-| SPACE, ENTER | Start the level |
-| P | Enter a password, see 3 |
-| BREAK | Back to the title |
-
-### Game
-
-| Key | Function |
-|-----|----------|
-| 4, 6, Left, Right | Walk or turn |
-| SPACE | Pick up or put down a block |
-| 1, 3 | Scroll 6 columns left, right (wide levels only) |
-| 8, 2, Up, Down | Scroll one line up, down |
-| 5 | Centre the view on Block Dude |
-| MODE | Zoom-out |
-| BREAK | Give up, back to the title |
-
-The view follows Block Dude only as far as needed. A view set with 1, 3, 8 or 2 stays as long as he
-can be seen.
-
-### Zoom-out
-
-The whole width of the level in small tiles, the door blinks.
-
-| Key | Function |
-|-----|----------|
-| 8, 2, Up, Down | Scroll 4 lines |
-| MODE, BREAK | Back to the game |
+| Key | Level select | Game | Zoom-out | Between the levels |
+|-----|--------------|------|----------|--------------------|
+| 4, 6, Left, Right | Previous, next level | Walk or turn | | |
+| 8, 2, Up, Down | Scroll the map | Scroll one line up, down | Scroll 4 lines | |
+| 1, 3 | | Scroll 6 columns left, right (wide levels only) | | |
+| 5 | | Centre the view on Block Dude | | |
+| SPACE | | Pick up or put down a block | | |
+| MODE | | Zoom-out | Back to the game | |
+| ENTER | Start the level | | | Next level |
+| BREAK | Back to the title | Give up, back to the level select | Back to the game | Back to the level select |
+| P | Enter a password, see 3 | | | |
 
 ## 3 Progress and passwords
 
@@ -90,10 +65,34 @@ in memory, also after BREAK, `CALL &C0C5` again or switching off. A new `BLOAD` 
 When a level is unlocked for the first time, the screen between the levels shows its password.
 Note it down: after a new `BLOAD` it unlocks the level again.
 
-| Key | Function |
-|-----|----------|
-| P | Level select: password input in the bottom line |
-| A–Z | Letter, up to 5 |
-| BS, CL | Delete a letter, delete all |
-| ENTER | Check: a valid password unlocks and selects its level, a wrong one shows `Invalid password` |
-| BREAK | Cancel |
+P in the level select opens the password input in the bottom line. Type up to 5 letters, BS deletes one, CL all of them. ENTER
+checks: a valid password unlocks and selects its level, a wrong one shows `Invalid password`. BREAK cancels.
+
+## 4 Gamepad {.newpage}
+
+With a MEP r4 module from software version 7.1 on, the game can be played with a gamepad, e.g. a
+PlayStation DS4 controller over Bluetooth. How to pair it is described in the MEP r4 manual. The keys
+work as well. Switch the module on before you start the game, the controller can come later.
+
+Buttons are named by their position, as in the MEP r4 manual: the South button is Cross on a DS4, A on
+an Xbox controller and the button of a one-button joystick, the East button is Circle or B, the TL and
+TR buttons are the shoulder buttons L1 and R1 or LB and RB, the North button is Triangle or Y. The Options
+button is called Menu on an Xbox controller and START in the MEP r4 manual. Directions are the D-pad or the
+left stick.
+
+| Gamepad | Level select | Game | Zoom-out | Between the levels |
+|---------|--------------|------|----------|--------------------|
+| Left, right | Previous, next level | Walk or turn | | |
+| Up, down | Scroll the map | Scroll one line up, down | Scroll 4 lines | |
+| South button, TR button | Start the level | Pick up or put down a block | | Next level |
+| East button, TL button | Back to the title | Zoom-out | Back to the game | Back to the level select |
+| North button | | Centre the view on Block Dude | | |
+| Options button | Back to the title | Give up, back to the level select | Back to the game | Back to the level select |
+
+The Options button always does the same as BREAK. On the title the East, TL and Options buttons end the program, every other
+button leads to the level select. The directions have no effect there.
+
+In the game a held direction repeats, so Block Dude walks on. A held key of the PC-1600 does not repeat.
+
+Scrolling left and right and the passwords are only on the keys of the PC-1600. A joystick with one button, e.g. the Atari CX40+
+Wireless, is enough to solve the levels and to go on.

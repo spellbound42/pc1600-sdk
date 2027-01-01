@@ -27,10 +27,10 @@ Each pass of the game loop:
      block leaves the map.
    - **Put down** (carrying): (x+dir, y−1) empty → the block drops from there to the first cell
      that is not empty and is written into the map. The door stops it too.
-   - **Give up:** back to the title.
+   - **Give up:** back to the level select.
    - **Manual scroll:** see "Scrolling".
 3. **Goal:** the player on the door ends the level; the next level is unlocked, a screen tells
-   so, and any key starts it.
+   so, and ENTER starts it.
 
 Pick up and put down need empty cells: there the door counts as blocked.
 
@@ -138,31 +138,45 @@ does not list them.
 
 ## Controls
 
-| Mode | Function | Keys |
-|------|----------|------|
-| Game | walk / turn | 4 / 6, ◀ / ▶ |
-| Game | pick up / put down | SPACE |
-| Game | manual scroll | 1 / 3 / 8 / 2, ▲ / ▼ |
-| Game | centre the view | 5 |
-| Game | zoom-out | MODE |
-| Game | give up, back to title | BREAK |
-| Zoom-out | scroll 4 lines | 8 / 2, ▲ / ▼ |
-| Zoom-out | back to the game | MODE or BREAK (BREAK does not give up) |
-| Zoom-out | other keys | ignored |
-| Title | to level select | any key except BREAK |
-| Title | quit | BREAK |
-| Level select | select level | 4 / 6, ◀ / ▶ |
-| Level select | scroll 4 lines | 8 / 2, ▲ / ▼ |
-| Level select | start | SPACE, ENTER |
-| Level select | password input | P |
-| Level select | back to title | BREAK |
-| Password input | letter / delete one / delete all | A–Z / BS / CL |
-| Password input | check / cancel | ENTER / BREAK |
-| Level done | next level | any key |
-| Congratulations | back to title | any key |
+| Mode | Function | Keys | Gamepad |
+|------|----------|------|---------|
+| Game | walk / turn | 4 / 6, ◀ / ▶ | left / right |
+| Game | pick up / put down | SPACE | South, TR |
+| Game | manual scroll | 1 / 3 / 8 / 2, ▲ / ▼ | up / down |
+| Game | centre the view | 5 | North |
+| Game | zoom-out | MODE | TL, East |
+| Game | give up, back to the level select | BREAK | Start |
+| Zoom-out | scroll 4 lines | 8 / 2, ▲ / ▼ | up / down |
+| Zoom-out | back to the game | MODE or BREAK (BREAK does not give up) | Start, TL, East |
+| Zoom-out | other keys | ignored | ignored |
+| Title | to level select | any key except BREAK | any other button, not the directions |
+| Title | quit | BREAK | Start, TL, East |
+| Level select | select level | 4 / 6, ◀ / ▶ | left / right |
+| Level select | scroll 4 lines | 8 / 2, ▲ / ▼ | up / down |
+| Level select | start | ENTER | South, TR |
+| Level select | password input | P | – |
+| Level select | back to title | BREAK | Start, TL, East |
+| Password input | letter / delete one / delete all | A–Z / BS / CL | – |
+| Password input | check / cancel | ENTER / BREAK | – |
+| Level done | next level | ENTER | South, TR |
+| Level done | back to the level select, the next level stays unlocked | BREAK | Start, TL, East |
+| Congratulations | back to the level select | ENTER, BREAK | Start, South, TR, TL, East |
 
-One action per key press, no auto-repeat. Where the door blinks, the key wait ends after the
-blink time (`sdkWaitKeyDown` on the 1/64 s ticks of the SDK).
+After a level no other key and no direction goes on: a quick press for one more step would skip the password. What is held
+when a page appears counts only when it is pressed anew. In a level South and TR are the action, as SPACE, TL and East the
+second action, as MODE. On all other screens they go on and back, as ENTER and BREAK.
+Start is BREAK everywhere and never goes on.
+
+One action per key press, no auto-repeat. Where the door blinks, the wait for a key or button ends after
+the blink time (`sdkWaitInput` on the 1/64 s ticks of the SDK).
+
+**Gamepad:** it comes through a MEP r4 module from its software 7.1 on. The SDK looks for the module once
+at the start, see `util/gamepad`. Keys and gamepad work at the same time. Directions are the D-pad and the
+left stick, the buttons are named by their position as in the MEP r4 manual. A stick and one button, South,
+are enough to play all levels. In the game a held direction repeats its step: the first time after
+20 ticks (0.31 s), then every 10 ticks (0.16 s). In the zoom-out and the level select it does not repeat.
+Two functions are only on the keys: the password needs letters, and left and right walk, so no direction is free to
+scroll sideways. The zoom-out shows the whole width instead.
 
 ## Screens
 
@@ -193,7 +207,7 @@ unlocked just now, else the line is empty:
 |      Level 1 done!       |
 |      Enter Level 2       |
 |      Password: XXXX      |
-|      Press any key       |
+|       Press ENTER        |
 +--------------------------+
 ```
 
@@ -204,7 +218,7 @@ Congratulations:
 |                          |
 |     CONGRATULATIONS!     |
 | You completed all levels |
-|                          |
+|       Press ENTER        |
 +--------------------------+
 ```
 
@@ -214,13 +228,14 @@ Congratulations:
   trigger lines, and a manually set view stays instead of coming back to the old one.
 - New zoom-out (MODE) with its own tiles and the blinking door.
 - New: cursor keys for walking, the manual scroll, the zoom-out and the level select.
+- New: gamepad on a MEP r4.
 - New screen flow: title → level select with preview, a screen after each level; no level
   number in the game.
 - Manual scroll has limits at the map edges and moves 1 line instead of 2. The step of 6 columns
   is kept. Key 5 centres the view instead of scrolling up.
 - Cells outside the map count as wall. Play does not change, as no level lets the player reach
   the edge.
-- After the last level any key leads back to the title, and the highest unlocked level is limited
+- After the last level ENTER leads back to the level select, and the highest unlocked level is limited
   to the last level.
 - New: passwords for the levels, and the highest unlocked level is kept while the program stays
   in memory.

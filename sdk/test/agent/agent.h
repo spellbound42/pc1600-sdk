@@ -3,8 +3,8 @@
 ;  (c) spellbound
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_test_agent_included
-#define __pc1600_test_agent_included
+#ifndef __sdk_test_agent_included
+#define __sdk_test_agent_included
 
 #include "PC1600.h"
 

@@ -8,8 +8,8 @@
 ;  RS-232C (COM1) and SIO (COM2) share one LSI and cannot work at the same time.
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_serial_included
-#define __pc1600_serial_included
+#ifndef __sdk_serial_included
+#define __sdk_serial_included
 
 #include "../types.h"
 

@@ -19,7 +19,8 @@ python3 -m pytest projects/fbrowse/test -n auto
 ```
 
 Each test runs for both variants. The tests stop at once if a binary is older than its sources
-or if code and data overlap.
+or if code and data overlap. Each test is a short operating story: prepare the devices, press keys, check the
+result. It checks whole LCD lines as text, and the files on S3 directly in the host folder.
 
 The emulator's S3 behaves like the MEP r4, for example the root prompt `S3:>`. The MEP r3 differs
 (root `S3:/>`) and is covered by tests on the hardware only.
@@ -44,4 +45,3 @@ cd projects/fbrowse/test && python3 -m pytest make_screenshots.py -p no:xdist
 
 - `requirements.md`: what FB does
 - `architecture.md`: how it works
-- `implementation.md`: code organization, build, tests

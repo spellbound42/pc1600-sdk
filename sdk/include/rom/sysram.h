@@ -8,8 +8,8 @@
 ;  BASIC addresses are not covered for now.
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_sysram_included
-#define __pc1600_sysram_included
+#ifndef __sdk_sysram_included
+#define __sdk_sysram_included
 
 // --- Work area expansion, pointers to the area starts (TR 6.2 p.198-199) ---
 

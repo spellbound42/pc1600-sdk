@@ -3,8 +3,8 @@
 ;  (c) spellbound
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_types_included
-#define __pc1600_types_included
+#ifndef __sdk_types_included
+#define __sdk_types_included
 
 // --- Types ---
 

@@ -164,7 +164,8 @@ Tone range `&00`–`&FF`, duration `&0000`–`&FEFF`. `BOUT` ignores `BEEP ON/OF
 `[RESOLVED]` `BOUT` and `BEEP OFF`. TR 3.10 p.115: `BOUT` beeps regardless of `BEEP ON/OFF`. `[ROM]` Neither `BOUT` (`#3a,&5E96`) nor `SOUT` (`#3a,&5EB9`)
 reads `MODEF`. `SOUT` toggles only `b7` of port `&18`. `BEEP OFF` is `b6` = 0 of port `&18`, which
 `BONOFF` (`#3a,&5EFE`) sets from `b0` of `MODEF`, and which blocks the buzzer `[SH]`. So after
-`BONOFF` with `BEEP OFF` both are silent, unless the caller sets `b6` itself. `[OPEN]` Not checked on hardware.
+`BONOFF` with `BEEP OFF` both are silent, unless the caller sets `b6` itself. `[OBS]` `SOUT` and
+sounds made by toggling `b7` directly are silent then and take the same time (hardware). `BOUT` was not tried.
 
 `[ROM]` `BOUT` calls `SOUT` `DE` times, with `SWAIT` 6/64 s between the beeps. `DE` = 0 gives no
 beep. `SWAIT` counts edges of `b5` of port `&1F`. All three test the BREAK latch (`b1` of port

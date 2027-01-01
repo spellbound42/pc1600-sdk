@@ -185,6 +185,12 @@ Five interrupts can call a user routine (TR 3.4.1 p.59–60): 1/64 s, 0.5 s, ala
 wakeup. Bank and address are stored in the work area, see `system-ram.md`. For the 1/64 s and
 0.5 s timers also set `b7` of `&F0B7` and `&F0B5`.
 
+`[ROM]` The ROM selects the bank of the routine itself and restores the banks afterwards: `#3a,&42D2` returns
+at once if the bank byte is below `&C0` (`b7` and `b6` set = active), else it calls `JPHLA`, see `memory.md`.
+So the routine may also lie in page 2, for example in RAM in slot 1 (bank 0), whatever bank the page shows when
+the interrupt comes. It ends with `RET`. `[OBS]` Checked for the 1/64 s timer with a routine in slot 1, page 2 on
+bank 0 and bank 6 (emulator, original ROM).
+
 Interrupt work area: `&F05E`, `&F068`, `&F069`–`&F078`, `&F07A` (TR 3.4.2 p.61).
 
 ## RST commands

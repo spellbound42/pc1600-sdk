@@ -6,14 +6,31 @@
 ;  per second, for frame timing, blinking and timeouts. sdkTicks is 8 bit and
 ;  wraps: measure intervals as (UCHAR)(sdkTicks - start), up to 255 ticks.
 ;
-;  The handler is part of the program: the vector uses bank 0 with USRINT_ACTIVE,
-;  so the code must lie in page 3 (&C000-&FFFF). Call sdkStopTicks before the
-;  program returns to BASIC, otherwise the interrupt calls into memory that
-;  BASIC reuses.
+;  Programs with a steady pace count their frames with sdkStartFrame and
+;  sdkReadFrameTicks. The functions only answer, the program waits itself and
+;  can use the rest of the frame, e.g. to poll the keys:
+;
+;    sdkStartFrame();
+;    for (;;) {
+;        ...                                             // draw
+;        do {
+;            ...                                         // poll the keys
+;        } while (sdkReadFrameTicks() < FRAME_TICKS);
+;        sdkStartFrame();
+;        ...                                             // move
+;    }
+;
+;  A late frame is not caught up: the next one begins with sdkStartFrame.
+;
+;  The handler is part of the program, the vector names it in bank 0: the code may lie
+;  in the internal RAM (&C000-&FFFF) or in the first 16 KB of slot 1 (&8000-&BFFF),
+;  not in slot 2. The ROM selects the bank before it calls the handler. Call
+;  sdkStopTicks before the program returns to BASIC, otherwise the interrupt calls
+;  into memory that BASIC reuses.
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_util_timer_included
-#define __pc1600_util_timer_included
+#ifndef __sdk_util_timer_included
+#define __sdk_util_timer_included
 
 #include "../types.h"
 
@@ -28,5 +45,11 @@ void sdkStartTicks(void);
 
 // Stops the ticks: restores the vector and USRINT2_MASK that sdkStartTicks kept.
 void sdkStopTicks(void);
+
+// A frame begins now. Call it also after a pause, else the first frame counts as late.
+void sdkStartFrame(void);
+
+// Ticks since sdkStartFrame. Wraps after 255 ticks, about 4 s. Needs sdkStartTicks.
+UCHAR sdkReadFrameTicks(void);
 
 #endif

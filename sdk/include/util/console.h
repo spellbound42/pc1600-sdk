@@ -3,8 +3,8 @@
 ;  (c) spellbound
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_util_console_included
-#define __pc1600_util_console_included
+#ifndef __sdk_util_console_included
+#define __sdk_util_console_included
 
 #include "../types.h"
 

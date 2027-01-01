@@ -7,8 +7,8 @@
 ;  Duration &0000-&FEFF: duration = aDuration / frequency s.
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_beep_included
-#define __pc1600_beep_included
+#ifndef __sdk_beep_included
+#define __sdk_beep_included
 
 #include "../types.h"
 

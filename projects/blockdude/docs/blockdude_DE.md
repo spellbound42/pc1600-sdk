@@ -14,7 +14,7 @@ Originalspiel von Brandon Sterner (Detached Solutions), nach Block-Man 1 von Sol
 |---|---|
 | Start | `BLOAD"__:BLOCKDUD.BIN"`, von jedem Gerät, auch `COM1:`. Das Spiel startet sofort |
 | Erneuter Start | `CALL &C0C5` |
-| Benötigt | nichts |
+| Benötigt | nichts. Optional: Gamepad an einem MEP r4, siehe 4 |
 
 > **WICHTIG**
 >
@@ -40,48 +40,25 @@ Originalspiel von Brandon Sterner (Detached Solutions), nach Block-Man 1 von Sol
 ![Zoom-out: die ganze Breite des Levels](images/zoom.png)
 :::
 
-### Titel
+- **Titel:** Jede Taste führt zur Levelauswahl, nur BREAK beendet das Programm, zurück zu BASIC.
+- **Levelauswahl:** der Level als kleine Karte, links seine Nummer. Nur freigeschaltete Levels sind wählbar.
+- **Spiel:** Die Sicht folgt Block Dude nur so weit wie nötig. Eine mit 1, 3, 8 oder 2 eingestellte Sicht bleibt, solange er zu
+  sehen ist.
+- **Zoom-out:** die ganze Breite des Levels in kleinen Kacheln, die Tür blinkt.
+- **Zwischen den Levels:** Der Bildschirm nennt den nächsten Level. Nach dem letzten Level führen ENTER und BREAK zur
+  Levelauswahl.
 
-| Taste | Funktion |
-|-------|----------|
-| beliebige Taste | Zur Levelauswahl |
-| BREAK | Ende, zurück zu BASIC |
-
-### Levelauswahl
-
-Der Level als kleine Karte, links seine Nummer. Nur freigeschaltete Levels sind wählbar.
-
-| Taste | Funktion |
-|-------|----------|
-| 4, 6, Links, Rechts | Vorheriger, nächster Level |
-| 8, 2, Hoch, Runter | Karte scrollen |
-| SPACE, ENTER | Level starten |
-| P | Passwort eingeben, siehe 3 |
-| BREAK | Zurück zum Titel |
-
-### Spiel
-
-| Taste | Funktion |
-|-------|----------|
-| 4, 6, Links, Rechts | Laufen oder umdrehen |
-| SPACE | Block aufheben oder ablegen |
-| 1, 3 | 6 Spalten nach links, rechts scrollen (nur breite Level) |
-| 8, 2, Hoch, Runter | Eine Zeile nach oben, unten scrollen |
-| 5 | Sicht auf Block Dude zentrieren |
-| MODE | Zoom-out |
-| BREAK | Aufgeben, zurück zum Titel |
-
-Die Sicht folgt Block Dude nur so weit wie nötig. Eine mit 1, 3, 8 oder 2 eingestellte Sicht
-bleibt, solange er zu sehen ist.
-
-### Zoom-out
-
-Die ganze Breite des Levels in kleinen Kacheln, die Tür blinkt.
-
-| Taste | Funktion |
-|-------|----------|
-| 8, 2, Hoch, Runter | 4 Zeilen scrollen |
-| MODE, BREAK | Zurück zum Spiel |
+| Taste | Levelauswahl | Spiel | Zoom-out | Zwischen den Levels |
+|-------|--------------|-------|----------|---------------------|
+| 4, 6, Links, Rechts | Vorheriger, nächster Level | Laufen oder umdrehen | | |
+| 8, 2, Hoch, Runter | Karte scrollen | Eine Zeile nach oben, unten scrollen | 4 Zeilen scrollen | |
+| 1, 3 | | 6 Spalten nach links, rechts scrollen (nur breite Level) | | |
+| 5 | | Sicht auf Block Dude zentrieren | | |
+| SPACE | | Block aufheben oder ablegen | | |
+| MODE | | Zoom-out | Zurück zum Spiel | |
+| ENTER | Level starten | | | Nächster Level |
+| BREAK | Zurück zum Titel | Aufgeben, zurück zur Levelauswahl | Zurück zum Spiel | Zurück zur Levelauswahl |
+| P | Passwort eingeben, siehe 3 | | | |
 
 ## 3 Fortschritt und Passwörter
 
@@ -92,10 +69,37 @@ oder dem Ausschalten. Ein neues `BLOAD` beginnt mit Level 1.
 Wird ein Level zum ersten Mal freigeschaltet, zeigt der Bildschirm zwischen den Levels sein
 Passwort. Man notiert es: Nach einem neuen `BLOAD` schaltet es den Level wieder frei.
 
-| Taste | Funktion |
-|-------|----------|
-| P | Levelauswahl: Passworteingabe in der unteren Zeile |
-| A–Z | Buchstabe, bis zu 5 |
-| BS, CL | Einen Buchstaben löschen, alle löschen |
-| ENTER | Prüfen: Ein gültiges Passwort schaltet seinen Level frei und wählt ihn, ein falsches zeigt `Invalid password` |
-| BREAK | Abbrechen |
+P in der Levelauswahl öffnet die Passworteingabe in der unteren Zeile. Man gibt bis zu 5 Buchstaben ein, BS löscht einen, CL
+alle. ENTER prüft: Ein gültiges Passwort schaltet seinen Level frei und wählt ihn, ein falsches zeigt `Invalid password`. BREAK
+bricht ab.
+
+## 4 Gamepad {.newpage}
+
+Mit einem MEP-r4-Modul ab Softwareversion 7.1 lässt sich das Spiel mit einem Gamepad spielen, z. B.
+mit einem PlayStation-DS4-Controller über Bluetooth. Wie man ihn koppelt, beschreibt das Handbuch des
+MEP r4. Die Tasten des PC-1600 wirken weiterhin. Das Modul vor dem Start des Spiels einschalten, der Controller
+kann später dazukommen.
+
+Die Tasten heißen nach ihrer Lage, wie im Handbuch des MEP r4: Die South-Taste ist Kreuz beim DS4, A
+beim Xbox-Controller und der Knopf eines Joysticks mit einem Knopf, die East-Taste ist Kreis oder B, die
+TL- und TR-Taste sind die Schultertasten L1 und R1 oder LB und RB, die North-Taste ist Dreieck oder Y.
+Die Options-Taste heißt beim Xbox-Controller Menü und im Handbuch des MEP r4 START. Richtungen gibt man
+mit dem Steuerkreuz oder dem linken Stick.
+
+| Gamepad | Levelauswahl | Spiel | Zoom-out | Zwischen den Levels |
+|---------|--------------|-------|----------|---------------------|
+| Links, rechts | Vorheriger, nächster Level | Laufen oder umdrehen | | |
+| Hoch, runter | Karte scrollen | Eine Zeile nach oben, unten scrollen | 4 Zeilen scrollen | |
+| South-Taste, TR-Taste | Level starten | Block aufheben oder ablegen | | Nächster Level |
+| East-Taste, TL-Taste | Zurück zum Titel | Zoom-out | Zurück zum Spiel | Zurück zur Levelauswahl |
+| North-Taste | | Sicht auf Block Dude zentrieren | | |
+| Options-Taste | Zurück zum Titel | Aufgeben, zurück zur Levelauswahl | Zurück zum Spiel | Zurück zur Levelauswahl |
+
+Die Options-Taste wirkt immer wie BREAK. Auf dem Titel beenden East-, TL- und Options-Taste das Programm, jede andere Taste
+des Gamepads führt zur Levelauswahl. Die Richtungen wirken dort nicht.
+
+Im Spiel wiederholt sich eine gehaltene Richtung, Block Dude läuft also weiter. Eine gehaltene Taste des
+PC-1600 wiederholt sich nicht.
+
+Das Scrollen nach links und rechts und die Passwörter gibt es nur auf den Tasten des PC-1600. Ein Joystick mit einem Knopf,
+z. B. der Atari CX40+ Wireless, reicht zum Lösen der Levels und zum Fortsetzen.

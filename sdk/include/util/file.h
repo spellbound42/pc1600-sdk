@@ -5,8 +5,8 @@
 ;  Constants of FCB and directory entry: rom/file.h.
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_util_file_included
-#define __pc1600_util_file_included
+#ifndef __sdk_util_file_included
+#define __sdk_util_file_included
 
 #include "../types.h"
 #include "../rom/file.h"

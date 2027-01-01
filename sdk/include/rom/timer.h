@@ -11,8 +11,8 @@
 ;  routines of the timers do not write the fifth byte.
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_timer_included
-#define __pc1600_timer_included
+#ifndef __sdk_timer_included
+#define __sdk_timer_included
 
 #include "../types.h"
 

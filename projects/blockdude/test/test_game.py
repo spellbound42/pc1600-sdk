@@ -6,7 +6,7 @@ from conftest import PLAYER_RIGHT, Level, keys, keys_timed, lcd_dots, passwords,
 LEVEL_1 = ("left space left space left left left space left left left left left space "
            "left left left left left")
 LEVEL_1_DONE = ["      Level 1 done!", "      Enter Level 2", "      Password: " + passwords()[1],
-                "      Press any key"]
+                "       Press ENTER"]
 
 
 def test_level_1_starts_in_its_view_and_nothing_blinks(game):
@@ -25,7 +25,8 @@ def test_turn_walk_and_pick_up(game):
 
 def test_level_1_solved_leads_to_level_2(game):
     assert screen(keys(game, LEVEL_1)) == LEVEL_1_DONE
-    assert lcd_dots(keys(game, "4")) == Level(2).dots()
+    assert screen(keys(game, "4 6 space 8")) == LEVEL_1_DONE, "only ENTER goes on"
+    assert lcd_dots(keys(game, "enter")) == Level(2).dots()
 
 
 def test_manual_scroll_stops_one_line_beyond_the_map_and_the_view_stays(game):
@@ -66,7 +67,7 @@ def test_5_centres_the_view_and_cursor_up_down_scroll(game):
 
 def test_a_map_that_fits_the_view_does_not_scroll_horizontally(title):
     level = Level(11)                   # 20 x 18, centred: view starts at (-3, ...)
-    keys_timed(title, "space p " + " ".join(passwords()[10].lower()) + " enter space")
+    keys_timed(title, "space p " + " ".join(passwords()[10].lower()) + " enter enter")
     assert lcd_dots(title) == level.dots()
     assert lcd_dots(keys(title, "1")) == level.dots()
     assert lcd_dots(keys(title, "3")) == level.dots()

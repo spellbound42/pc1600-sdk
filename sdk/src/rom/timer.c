@@ -9,12 +9,12 @@
 #include "PC1600.h"
 
 // Internal objects, shared by the wrappers of this module (README "Link granularity").
-void pc1600_timerCall(void);
+void _sdkTimerCall(void);
 
 
-#ifdef L_pc1600_timerCall
+#ifdef L__sdkTimerCall
 // Common tail: IOCS number in C, other registers as the routine needs them.
-void pc1600_timerCall(void) __naked {
+void _sdkTimerCall(void) __naked {
     __asm
     push    ix
     call    ROM_TIMER
@@ -30,7 +30,7 @@ void SINIT(UCHAR aState) __naked {
     aState;
     __asm
     ld      c,#0x00
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -40,7 +40,7 @@ void SINIT(UCHAR aState) __naked {
 void SBEEP(void) __naked {
     __asm
     ld      c,#0x01
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -51,7 +51,7 @@ void SWRT(BYTE *aData) __naked {
     aData;
     __asm
     ld      c,#0x02
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -62,7 +62,7 @@ void SRRT(BYTE *aData) __naked {
     aData;
     __asm
     ld      c,#0x03
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -73,7 +73,7 @@ void SWWT(const BYTE *aData) __naked {
     aData;
     __asm
     ld      c,#0x04
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -84,7 +84,7 @@ void SRWT(BYTE *aData) __naked {
     aData;
     __asm
     ld      c,#0x05
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -95,7 +95,7 @@ void SWA1T(const BYTE *aData) __naked {
     aData;
     __asm
     ld      c,#0x06
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -106,7 +106,7 @@ void SRA1T(BYTE *aData) __naked {
     aData;
     __asm
     ld      c,#0x07
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -117,7 +117,7 @@ void SWA2T(const BYTE *aData) __naked {
     aData;
     __asm
     ld      c,#0x08
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -128,7 +128,7 @@ void SRA2T(BYTE *aData) __naked {
     aData;
     __asm
     ld      c,#0x09
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -140,7 +140,7 @@ void SWPASS(const BYTE *aPassword) __naked {
     __asm
     ex      de,hl
     ld      c,#0x0A
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -152,7 +152,7 @@ BOOL SPASSCHK(const BYTE *aPassword) __naked {
     __asm
     ex      de,hl
     ld      c,#0x0B
-    call    _pc1600_timerCall
+    call    __sdkTimerCall
     ld      a,#FALSE
     ret     C
     ld      a,#TRUE
@@ -167,7 +167,7 @@ void SWMSK(UCHAR aMask) __naked {
     aMask;
     __asm
     ld      c,#0x10
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -177,7 +177,7 @@ void SWMSK(UCHAR aMask) __naked {
 UCHAR SRMSK(void) __naked {
     __asm
     ld      c,#0x11
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -187,7 +187,7 @@ UCHAR SRMSK(void) __naked {
 UCHAR SRIRQ(void) __naked {
     __asm
     ld      c,#0x12
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -197,7 +197,7 @@ UCHAR SRIRQ(void) __naked {
 UCHAR SRINP(void) __naked {
     __asm
     ld      c,#0x13
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -208,7 +208,7 @@ void SWPON(UCHAR aConditions) __naked {
     aConditions;
     __asm
     ld      c,#0x14
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -218,7 +218,7 @@ void SWPON(UCHAR aConditions) __naked {
 UCHAR SRRST(void) __naked {
     __asm
     ld      c,#0x15
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -228,7 +228,7 @@ UCHAR SRRST(void) __naked {
 BOOL SKEYCHK(void) __naked {
     __asm
     ld      c,#0x16
-    call    _pc1600_timerCall
+    call    __sdkTimerCall
     ld      a,#FALSE
     ret     C
     ld      a,#TRUE
@@ -242,7 +242,7 @@ BOOL SKEYCHK(void) __naked {
 UCHAR SKEYGET(void) __naked {
     __asm
     ld      c,#0x17
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -252,7 +252,7 @@ UCHAR SKEYGET(void) __naked {
 UCHAR SRA0(void) __naked {
     __asm
     ld      c,#0x18
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -262,7 +262,7 @@ UCHAR SRA0(void) __naked {
 UCHAR SRA1(void) __naked {
     __asm
     ld      c,#0x19
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -272,7 +272,7 @@ UCHAR SRA1(void) __naked {
 UCHAR SRA2(void) __naked {
     __asm
     ld      c,#0x1A
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -282,7 +282,7 @@ UCHAR SRA2(void) __naked {
 UCHAR SRPON(void) __naked {
     __asm
     ld      c,#0x21
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -293,7 +293,7 @@ void SWAB(UCHAR aAlarms) __naked {
     aAlarms;
     __asm
     ld      c,#0x22
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -303,7 +303,7 @@ void SWAB(UCHAR aAlarms) __naked {
 UCHAR SRAB(void) __naked {
     __asm
     ld      c,#0x23
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif
@@ -316,7 +316,7 @@ void SWA1A(UCHAR aUpper, UCHAR aLower) __naked {
     __asm
     ld      h,a
     ld      c,#0x24
-    jp      _pc1600_timerCall
+    jp      __sdkTimerCall
     __endasm;
 }
 #endif

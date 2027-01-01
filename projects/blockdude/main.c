@@ -16,6 +16,25 @@
 #define LINE_CHARS      27      // a text line and its end
 #define KEY_P           'P'
 
+// The gamepad on the title, where any key goes on, and in the level select. A page after a level takes the end of
+// the second table.
+static const GamepadToKey anyButton[] = {
+    {CTL_EAST | CTL_TL | CTL_START, KEY_BREAK},
+    {CTL_SOUTH | CTL_TR | CTL_WEST | CTL_NORTH, KEY_ENTER},
+    {0}
+};
+static const GamepadToKey selectButtons[] = {
+    {CTL_LEFT, KEY_LEFT},
+    {CTL_RIGHT, KEY_RIGHT},
+    {CTL_UP, KEY_UP},
+    {CTL_DOWN, KEY_DOWN},
+    {CTL_SOUTH | CTL_TR, KEY_ENTER},
+    {CTL_EAST | CTL_TL | CTL_START, KEY_BREAK},
+    {0}
+};
+#define pageButtons     (&selectButtons[4])
+static const UCHAR pageKeys[] = {KEY_ENTER, KEY_BREAK, KEY_NONE};
+
 static UCHAR    level;              // selected or current level, 0-based
 
 // Highest unlocked level. In the code area, not in DATA: the start code clears DATA at each
@@ -55,13 +74,20 @@ static void showText(const CHAR *aLine0, const CHAR *aLine1, const CHAR *aLine2,
 static BOOL title(void) {
     showText("     Block Dude 1600", " Orig. by Brandon Sterner", "    Port by spellbound",
              "      Press any key");
-    return sdkWaitKeyPress(NULL) != KEY_BREAK;
+    return sdkWaitInput(NULL, anyButton, TRUE, WAIT_NO_LIMIT) != KEY_BREAK;
+}
+
+
+// Waits for ENTER or BREAK, or a button for them. The player may still be walking: no other key skips the screen, and
+// what is held does not count. FALSE: BREAK.
+static BOOL waitEnter(void) {
+    return sdkWaitInput(pageKeys, pageButtons, TRUE, WAIT_NO_LIMIT) == KEY_ENTER;
 }
 
 
 // Between two levels: the level done and the next one, aLevel 0-based. aNew: the next level is
-// unlocked just now, its password is shown.
-static void levelDone(UCHAR aLevel, BOOL aNew) {
+// unlocked just now, its password is shown. FALSE: BREAK.
+static BOOL levelDone(UCHAR aLevel, BOOL aNew) {
     CHAR    done[LINE_CHARS];
     CHAR    next[LINE_CHARS];
     CHAR    password[LINE_CHARS];
@@ -72,14 +98,14 @@ static void levelDone(UCHAR aLevel, BOOL aNew) {
     if (aNew) {
         passwordText(aLevel + 1, putText(password, "      Password: "));
     }
-    showText(done, next, password, "      Press any key");
-    sdkWaitKeyPress(NULL);
+    showText(done, next, password, "       Press ENTER");
+    return waitEnter();
 }
 
 
 static void congratulations(void) {
-    showText("", "     CONGRATULATIONS!", " You completed all levels", "");
-    sdkWaitKeyPress(NULL);
+    showText("", "     CONGRATULATIONS!", " You completed all levels", "       Press ENTER");
+    waitEnter();
 }
 
 
@@ -156,7 +182,7 @@ static BOOL selectLevel(void) {
     gamePreview(level);
     for (;;) {
         showNumber();
-        key = sdkWaitKeyDown(GAME_BLINK_TICKS);
+        key = sdkWaitInput(NULL, selectButtons, FALSE, GAME_BLINK_TICKS);
         switch (key) {
         case KEY_NONE:
             gamePreviewBlink();
@@ -175,7 +201,6 @@ static BOOL selectLevel(void) {
             }
             gamePreview(level);
             break;
-        case KEY_SPACE:
         case KEY_ENTER:
             return TRUE;
         case KEY_BREAK:
@@ -193,15 +218,20 @@ static BOOL selectLevel(void) {
 
 // Plays from the selected level on, until the player gives up or all levels are done.
 static void play(void) {
+    BOOL    goOn;
+
     while (gamePlay(level) == GAME_DONE) {
         if (level + 1 == levelCount) {
             congratulations();
             return;
         }
         level++;
-        levelDone(level - 1, level > lastLevel);
+        goOn = levelDone(level - 1, level > lastLevel);
         if (level > lastLevel) {
             lastLevel = level;
+        }
+        if (!goOn) {
+            return;
         }
     }
 }
@@ -212,9 +242,10 @@ void main(void) {
         lastLevel = levelCount - 1;
     }
     level = lastLevel;
+    sdkDetectGamepad();
     sdkStartTicks();
     while (title()) {
-        if (selectLevel()) {
+        while (selectLevel()) {
             play();
         }
     }

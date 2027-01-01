@@ -3,8 +3,8 @@
 ;  (c) spellbound
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_keys_included
-#define __pc1600_keys_included
+#ifndef __sdk_keys_included
+#define __sdk_keys_included
 
 #define KEY_NONE    0x00        // no key pressed
 // BREAK alone, entry 0 of the key code table #6,&94FB. KEYGET gives it too, unless SHIFT or

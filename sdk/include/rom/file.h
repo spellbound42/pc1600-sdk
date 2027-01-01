@@ -8,8 +8,8 @@
 ;  Result: 0 = success, otherwise the error bits of the file IOCS.
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_file_included
-#define __pc1600_file_included
+#ifndef __sdk_file_included
+#define __sdk_file_included
 
 #include "../types.h"
 

@@ -9,8 +9,8 @@
 ;  to X1POS..LINPTN, as the ROM reads them there.
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_graphics_included
-#define __pc1600_graphics_included
+#ifndef __sdk_graphics_included
+#define __sdk_graphics_included
 
 #include "../types.h"
 

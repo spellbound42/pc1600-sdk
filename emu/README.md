@@ -4,8 +4,8 @@ The test suites run on two parts of other projects by Martin Erzberger, neither 
 
 - `calcu`, the headless PC-1600 of [Calc-U-1600](https://github.com/tinue/calc-u) (GPL-3.0). `build.sh`
   fetches and builds it.
-- `calcu-testkit`, the pytest driver of [Calc-U-SDK](https://github.com/tinue/Calc-U-SDK). Its manual is
-  `docs/testkit/manual.md` there.
+- `calcu-testkit`, the pytest driver of [Calc-U-SDK](https://github.com/tinue/Calc-U-SDK), contributed by the
+  author of this repository. Its manual is `docs/testkit/manual.md` there.
 
 | File | Content |
 |------|---------|

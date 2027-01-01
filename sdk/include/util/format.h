@@ -3,8 +3,8 @@
 ;  (c) spellbound
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_util_format_included
-#define __pc1600_util_format_included
+#ifndef __sdk_util_format_included
+#define __sdk_util_format_included
 
 #include "../types.h"
 #include "../rom/file.h"

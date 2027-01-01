@@ -8,8 +8,8 @@
 ;  global variables. BANKCALL2 (RST &20 with inline data) has no C form.
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_bankcall_included
-#define __pc1600_bankcall_included
+#ifndef __sdk_bankcall_included
+#define __sdk_bankcall_included
 
 #include "../types.h"
 

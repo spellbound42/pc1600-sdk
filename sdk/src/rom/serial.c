@@ -9,14 +9,14 @@
 #include "PC1600.h"
 
 // Internal objects, shared by the wrappers of this module (README "Link granularity").
-void pc1600_comCall(void);
-void pc1600_comEnable(void);
-extern UCHAR pc1600_comChannel, pc1600_comSignals, pc1600_comTimeout, pc1600_comFunc;
+void _sdkComCall(void);
+void _sdkComEnable(void);
+extern UCHAR _sdkComChannel, _sdkComSignals, _sdkComTimeout, _sdkComFunc;
 
 
-#ifdef L_pc1600_comCall
+#ifdef L__sdkComCall
 // Common tail: IOCS number in C, other registers as the routine needs them.
-void pc1600_comCall(void) __naked {
+void _sdkComCall(void) __naked {
     __asm
     push    ix
     call    ROM_COM
@@ -32,7 +32,7 @@ void CRESET(UCHAR aState) __naked {
     aState;
     __asm
     ld      c,#0x00
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -46,7 +46,7 @@ void CWCOM(UCHAR aChannel, const BYTE *aParams) __naked {
     ex      de,hl
     ld      d,a
     ld      c,#0x01
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -59,7 +59,7 @@ const BYTE *CRCOM(UCHAR aChannel) __naked {
     __asm
     ld      d,a
     ld      c,#0x02
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -70,7 +70,7 @@ UCHAR CSNDA(UCHAR aData) __naked {
     aData;
     __asm
     ld      c,#0x03
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -82,7 +82,7 @@ UCHAR CRCVA(UCHAR *aData) __naked {
     __asm
     push    hl
     ld      c,#0x04
-    call    _pc1600_comCall
+    call    __sdkComCall
     pop     hl
     ld      (hl),a
     ld      a,#CRCV_ERROR
@@ -98,7 +98,7 @@ UCHAR CRCVA(UCHAR *aData) __naked {
 UCHAR CRCVERR(void) __naked {
     __asm
     ld      c,#0x05
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -112,7 +112,7 @@ void CWIDTH(UCHAR aChannel, UCHAR aWidth) __naked {
     ld      d,a
     ld      a,l
     ld      c,#0x06
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -125,7 +125,7 @@ UCHAR CRCV1(UCHAR *aData) __naked {
     __asm
     push    hl
     ld      c,#0x07
-    call    _pc1600_comCall
+    call    __sdkComCall
     pop     hl
     ld      (hl),a
     ld      a,#CRCV_ERROR
@@ -143,7 +143,7 @@ UCHAR CRCV1(UCHAR *aData) __naked {
 USHORT16 CNUMRCV(void) __naked {
     __asm
     ld      c,#0x09
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -153,7 +153,7 @@ USHORT16 CNUMRCV(void) __naked {
 USHORT16 CNUMFRE(void) __naked {
     __asm
     ld      c,#0x0A
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -167,7 +167,7 @@ void CSETEOL(UCHAR aChannel, UCHAR aEOL) __naked {
     ld      d,a
     ld      a,l
     ld      c,#0x0B
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -181,7 +181,7 @@ void CZONE(UCHAR aChannel, UCHAR aZone) __naked {
     ld      d,a
     ld      a,l
     ld      c,#0x0C
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -191,7 +191,7 @@ void CZONE(UCHAR aChannel, UCHAR aZone) __naked {
 UCHAR CSNDEOL(void) __naked {
     __asm
     ld      c,#0x0D
-    call    _pc1600_comCall
+    call    __sdkComCall
     ret     C
     xor     a,a
     ret
@@ -204,7 +204,7 @@ UCHAR CSNDEOL(void) __naked {
 void CSETHS(void) __naked {
     __asm
     ld      c,#0x0E
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -214,7 +214,7 @@ void CSETHS(void) __naked {
 void CRESHS(void) __naked {
     __asm
     ld      c,#0x0F
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -228,7 +228,7 @@ void CWOUTS(UCHAR aChannel, UCHAR aSignals) __naked {
     ld      d,a
     ld      e,l
     ld      c,#0x10
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -241,7 +241,7 @@ UCHAR CRCTRL(UCHAR aChannel) __naked {
     __asm
     ld      d,a
     ld      c,#0x11
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -252,7 +252,7 @@ void CWDEV(UCHAR aDevice) __naked {
     aDevice;
     __asm
     ld      c,#0x12
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -262,26 +262,26 @@ void CWDEV(UCHAR aDevice) __naked {
 UCHAR CRDEV(void) __naked {
     __asm
     ld      c,#0x13
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
 
 
-#ifdef L_pc1600_comEnable
+#ifdef L__sdkComEnable
 // D = channel, E = signals, B = timeout. Three parameters, so CESND and CERCV run on
 // these variables.
-UCHAR pc1600_comChannel, pc1600_comSignals, pc1600_comTimeout, pc1600_comFunc;
-void pc1600_comEnable(void) {
+UCHAR _sdkComChannel, _sdkComSignals, _sdkComTimeout, _sdkComFunc;
+void _sdkComEnable(void) {
     __asm
     push    ix
-    ld      a,(#_pc1600_comChannel)
+    ld      a,(#__sdkComChannel)
     ld      d,a
-    ld      a,(#_pc1600_comSignals)
+    ld      a,(#__sdkComSignals)
     ld      e,a
-    ld      a,(#_pc1600_comTimeout)
+    ld      a,(#__sdkComTimeout)
     ld      b,a
-    ld      a,(#_pc1600_comFunc)
+    ld      a,(#__sdkComFunc)
     ld      c,a
     call    ROM_COM
     pop     ix
@@ -292,22 +292,22 @@ void pc1600_comEnable(void) {
 
 #ifdef L_CESND
 void CESND(UCHAR aChannel, UCHAR aSignals, UCHAR aTimeout) {
-    pc1600_comChannel = aChannel;
-    pc1600_comSignals = aSignals;
-    pc1600_comTimeout = aTimeout;
-    pc1600_comFunc    = 0x14;
-    pc1600_comEnable();
+    _sdkComChannel = aChannel;
+    _sdkComSignals = aSignals;
+    _sdkComTimeout = aTimeout;
+    _sdkComFunc    = 0x14;
+    _sdkComEnable();
 }
 #endif
 
 
 #ifdef L_CERCV
 void CERCV(UCHAR aChannel, UCHAR aSignals, UCHAR aTimeout) {
-    pc1600_comChannel = aChannel;
-    pc1600_comSignals = aSignals;
-    pc1600_comTimeout = aTimeout;
-    pc1600_comFunc    = 0x15;
-    pc1600_comEnable();
+    _sdkComChannel = aChannel;
+    _sdkComSignals = aSignals;
+    _sdkComTimeout = aTimeout;
+    _sdkComFunc    = 0x15;
+    _sdkComEnable();
 }
 #endif
 
@@ -319,7 +319,7 @@ BOOL CSBRK(UCHAR aCount) __naked {
     __asm
     ld      b,a
     ld      c,#0x16
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -331,7 +331,7 @@ UCHAR CSRCVB(USHORT16 aSize) __naked {
     aSize;
     __asm
     ld      c,#0x17
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -341,7 +341,7 @@ UCHAR CSRCVB(USHORT16 aSize) __naked {
 void CCLRSB(void) __naked {
     __asm
     ld      c,#0x1B
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -351,7 +351,7 @@ void CCLRSB(void) __naked {
 void CCLRRB(void) __naked {
     __asm
     ld      c,#0x1C
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -361,7 +361,7 @@ void CCLRRB(void) __naked {
 UCHAR CREOL(void) __naked {
     __asm
     ld      c,#0x1D
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -371,7 +371,7 @@ UCHAR CREOL(void) __naked {
 UCHAR CRZONE(void) __naked {
     __asm
     ld      c,#0x1E
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif
@@ -381,7 +381,7 @@ UCHAR CRZONE(void) __naked {
 UCHAR CRWIDTH(void) __naked {
     __asm
     ld      c,#0x1F
-    jp      _pc1600_comCall
+    jp      __sdkComCall
     __endasm;
 }
 #endif

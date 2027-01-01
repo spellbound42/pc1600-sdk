@@ -1,7 +1,6 @@
 # fbrowse — Architecture
 
-How FB works. The IDs refer to `requirements.md`, code, build and tests are in
-`implementation.md`.
+How FB works. The IDs refer to `requirements.md`, build and tests are in `README.md`.
 
 ## Platform
 
@@ -24,6 +23,18 @@ How FB works. The IDs refer to `requirements.md`, code, build and tests are in
   the RAM disk and to bank 6 while it draws, so buffers it gets in page 2 would vanish. The code
   in page 2 is safe: the ROM returns to it with the banks restored.
 - Both variants may overwrite a BASIC program in memory.
+
+### Code size
+
+`FB.BIN` has little room: code, data and entries share the internal RAM. `--opt-code-size` of SDCC gains next to
+nothing. What helps:
+
+- No `%` or `/` on `UCHAR` with a constant that is not folded: the promotion to `int` links the signed
+  division of the library (about 130 bytes). DEV wraps with a mask.
+- Entries go through `paneEntry`, a function, which is smaller than indexing at each place.
+- One number format (`sdkUlongToDecGrouped`) for sizes and counts, so `sdkUshortToDec` is not linked.
+- The directory entry of `exists` and `copyFile` lives in the record buffer of `pane.c`.
+- Rewrites of a function may make it larger. Measure in `build/*.lst`.
 
 ## Screen layout
 
@@ -202,6 +213,8 @@ Keys without a label in the menu line.
   error. So refresh (E6) shows the root if the current directory is gone.
 - A failing `CDIR` (directory gone, stick removed) shows `NAME: no directory` and reads the list
   again.
+- These calls belong to an extension module, not to the PC-1600 ROM. They stay in the project, the ROM layer of the
+  SDK covers the SHARP ROM only.
 - Calls into bank 7 page 1 go through the SDK bank call (`rom/bankcall`), only if `&F0AE` b0
   shows a module in bank 7 (the MEP). `CDIR` takes registers and has its own few lines of
   assembler.

@@ -26,6 +26,29 @@
 
 #define ZOOM_STEP_Y     4       // zoom scroll step
 
+// Ticks until a held stick repeats its step, after the first one and after the others
+#define REPEAT_FIRST    20
+#define REPEAT_NEXT     10
+
+// The gamepad. A stick and one button, South, are enough to solve a level.
+static const GamepadToKey gameButtons[] = {
+    {CTL_LEFT, KEY_LEFT},
+    {CTL_RIGHT, KEY_RIGHT},
+    {CTL_UP, KEY_UP},
+    {CTL_DOWN, KEY_DOWN},
+    {CTL_SOUTH | CTL_TR, KEY_SPACE},
+    {CTL_TL | CTL_EAST, KEY_MODE},
+    {CTL_NORTH, KEY_5},
+    {CTL_START, KEY_BREAK},
+    {0}
+};
+static const GamepadToKey zoomButtons[] = {
+    {CTL_UP, KEY_UP},
+    {CTL_DOWN, KEY_DOWN},
+    {CTL_TL | CTL_EAST | CTL_START, KEY_MODE},
+    {0}
+};
+
 static BYTE     map[LEVEL_MAX_BYTES];
 static UCHAR    mapWidth;
 static UCHAR    mapHeight;
@@ -42,6 +65,23 @@ static SHORT8   viewX;              // map cell in the top left of the screen
 static SHORT8   viewY;
 static BOOL     doorShown;          // blink phase of the door in the zoom
 static SHORT8   zoomLine;           // map line at the top of the zoom
+
+
+// TRUE: the stick stays in the direction that gives aKey for aTicks ticks from now on.
+static BOOL stickHeld(UCHAR aKey, UCHAR aTicks) {
+    switch (aKey) {
+    case KEY_LEFT:
+        return sdkWaitGamepadHeld(CTL_LEFT, aTicks);
+    case KEY_RIGHT:
+        return sdkWaitGamepadHeld(CTL_RIGHT, aTicks);
+    case KEY_UP:
+        return sdkWaitGamepadHeld(CTL_UP, aTicks);
+    case KEY_DOWN:
+        return sdkWaitGamepadHeld(CTL_DOWN, aTicks);
+    default:
+        return FALSE;
+    }
+}
 
 
 static UCHAR cellAt(SHORT8 aX, SHORT8 aY) {
@@ -175,7 +215,7 @@ static void zoom(void) {
     tilesReset();
     drawZoom(zoomLine);
     for (;;) {
-        key = sdkWaitKeyDown(GAME_BLINK_TICKS);
+        key = sdkWaitInput(NULL, zoomButtons, FALSE, GAME_BLINK_TICKS);
         if (key == KEY_NONE) {
             doorShown = !doorShown;
             drawZoom(zoomLine);
@@ -356,7 +396,8 @@ BOOL gamePreviewKey(UCHAR aKey) {
 
 
 UCHAR gamePlay(UCHAR aLevel) {
-    UCHAR   key;
+    UCHAR   key = KEY_NONE;
+    UCHAR   wait = REPEAT_FIRST;
 
     loadLevel(aLevel);
     tilesReset();
@@ -366,10 +407,17 @@ UCHAR gamePlay(UCHAR aLevel) {
         if (passable(playerX, playerY + 1)) {
             moveTo(playerX, playerY + 1, TRUE);     // fall, no key
             draw();
+            wait = REPEAT_NEXT;                     // a held stick walks on at its pace
             continue;
         }
 
-        key = sdkWaitKeyPress(NULL);
+        // A held stick repeats its step, a held key does not
+        if (stickHeld(key, wait)) {
+            wait = REPEAT_NEXT;
+        } else {
+            wait = REPEAT_FIRST;
+            key = sdkWaitInput(NULL, gameButtons, FALSE, WAIT_NO_LIMIT);
+        }
         switch (key) {
         case KEY_1:
         case KEY_3:

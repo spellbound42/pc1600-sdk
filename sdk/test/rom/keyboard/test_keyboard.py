@@ -108,6 +108,44 @@ def test_keystrb(agent, key, strobe, bit):
         assert agent.ret_byte & bit == 0
 
 
+# Key IDs of the emulator in the order of matrix in stub.c
+KEYMTX = """
+0 1 2 3 4 5 6 7 8 9 a b c d e f g h i j k l m n o p q r s t u v w x y z . + - * / = ( ) space
+enter left right up down rsv f1 f2 f3 f4 f5 f6 bs cl mode def rcl shift sml kbii ctrl off break
+""".split()
+
+
+def matrix(agent, key):
+    strobe, bit = agent.peek(agent.address("matrix") + 2 * KEYMTX.index(key), 2)
+    return strobe, bit
+
+
+@pytest.mark.parametrize("key", [key for key in KEYMTX if key != "off"])
+def test_keymtx_names_the_key(agent, key):
+    """The key, and only this key, is down at its strobe and bit."""
+    strobe, bit = matrix(agent, key)
+    agent.call("KEYSTRB", "B", strobe)
+    assert agent.ret_byte & bit
+    with held(agent, key):
+        agent.call("KEYSTRB", "B", strobe)
+        assert agent.ret_byte & bit == 0
+        assert agent.ret_byte | bit == 0xFF
+
+
+def test_keymtx_off(agent):
+    """Not pressed here, it turns the computer off. No other key has its place."""
+    places = [matrix(agent, key) for key in KEYMTX]
+    assert matrix(agent, "off") == (1, 0x04)
+    assert len(set(places)) == len(places)
+
+
+def test_keymtx_break_with_another_key(agent):
+    strobe, bit = matrix(agent, "break")
+    with held(agent, "space"), held(agent, "break"):
+        agent.call("KEYSTRB", "B", strobe)
+        assert agent.ret_byte & bit == 0
+
+
 @pytest.mark.parametrize("key,result", [(None, 0), ("up", CURUD_UP), ("down", CURUD_DOWN)])
 def test_curudchk(agent, key, result):
     if key is None:

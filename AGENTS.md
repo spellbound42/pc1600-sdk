@@ -10,10 +10,14 @@ built with it (`projects/`), a headless emulator for the tests (`emu/`) and the 
 
 | Path | Content |
 |------|---------|
-| `sdk/` | `libpc1600.lib` (ROM layer and util layer), `crt0.s`, host tool `makePC1600`, `mk/pc1600.mk`, test suite |
+| `sdk/` | `libpc1600.lib` (layers `rom`, `util`, `game`, `engine2d`), `crt0.s`, host tool `makePC1600`, `mk/pc1600.mk`, test suite |
 | `projects/sramtest/` | `SRAMTEST.BIN`, test of a RAM module in slot S2 |
 | `projects/fbrowse/` | `FB.BIN`, `FBD.BIN`, two-pane file browser, the sample application of the SDK |
 | `projects/blockdude/` | `BLOCKDUD.BIN`, the puzzle game Block Dude, sample of a game with the SDK |
+| `projects/moon/` | `MOON.BIN`, the side scroller Moon Rover, sample of a realtime game on the layers `util` and `game` |
+| `projects/kuiper/` | `KUIPER.BIN`, the space shooter Kuiper Belt, sample of a game on `engine2d` described by tables |
+| `projects/pool/` | `POOL.BIN`, the pool game Solo Pool, sample of the block `bouncing` of `engine2d` |
+| `projects/gpadtest/` | `GPADTEST.BIN`, gamepad test on a MEP r4 module, reference for the use of the gamepad |
 | `emu/` | `build.sh` fetches and builds the emulator Calc-U-1600 into `emu/src/`, neutral memory cards |
 | `docs/curated/` | System documentation: memory map, ports, system RAM, entry points, IOCS, file formats, BASIC |
 
@@ -50,7 +54,8 @@ python3 -m pytest projects/fbrowse/test -n auto    # a program suite
 
 ## Rules
 
-- Before changing the SDK read `sdk/README.md`: layers, names, error model, link granularity, key input.
+- Before changing the SDK read `sdk/README.md`: layers, names, error model, link granularity.
+  `sdk/docs/` explains input, the layout of the controls, the building blocks of games and the engine.
   Each ROM wrapper covers one documented ROM routine and carries its name.
 - The SDK and `docs/curated/` name no program, neither by name nor by path. Programs build on them, never
   the other way round.

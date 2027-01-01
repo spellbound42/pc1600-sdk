@@ -18,8 +18,8 @@
 ;  with BREAKRESET, which also clears the OFF flag (b0 of &F07C).
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_util_input_included
-#define __pc1600_util_input_included
+#ifndef __sdk_util_input_included
+#define __sdk_util_input_included
 
 #include <stddef.h>
 #include "../types.h"

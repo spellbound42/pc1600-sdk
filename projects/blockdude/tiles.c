@@ -41,19 +41,11 @@ void tilesReset(void) {
 
 
 void tilesPut(UCHAR aX, UCHAR aY, UCHAR aTile) {
-    const BYTE  *src;
-    BYTE        *dst;
-    UCHAR       n;
-
     if (shown[aY][aX] == aTile) {
         return;
     }
     shown[aY][aX] = aTile;
-    src = tiles[aTile];
-    dst = &screen[aY][aX * TILE_W];
-    for (n = TILE_W; n; n--) {
-        *dst++ = *src++;
-    }
+    SDK_DRAW_TILE(&screen[aY][aX * TILE_W], tiles[aTile], TILE_W);
     dirty |= (BYTE)(1 << aY);
 }
 

@@ -9,12 +9,12 @@
 #include "PC1600.h"
 
 // Internal objects, shared by the wrappers of this module (README "Link granularity").
-void pc1600_fileCall(void);
+void _sdkFileCall(void);
 
 
-#ifdef L_pc1600_fileCall
+#ifdef L__sdkFileCall
 // Common tail: FCB in HL, IOCS number in C.
-void pc1600_fileCall(void) __naked {
+void _sdkFileCall(void) __naked {
     __asm
     ex      de,hl
     xor     a,a
@@ -32,7 +32,7 @@ UCHAR OPEN_FILE(BYTE *aFCB) __naked {
     aFCB;
     __asm
     ld      c,#0x0F
-    jp      _pc1600_fileCall
+    jp      __sdkFileCall
     __endasm;
 }
 #endif
@@ -43,7 +43,7 @@ UCHAR CLOSE_FILE(BYTE *aFCB) __naked {
     aFCB;
     __asm
     ld      c,#0x10
-    jp      _pc1600_fileCall
+    jp      __sdkFileCall
     __endasm;
 }
 #endif
@@ -54,7 +54,7 @@ UCHAR SEARCH_FIRST(BYTE *aFCB) __naked {
     aFCB;
     __asm
     ld      c,#0x11
-    jp      _pc1600_fileCall
+    jp      __sdkFileCall
     __endasm;
 }
 #endif
@@ -65,7 +65,7 @@ UCHAR SEARCH_NEXT(BYTE *aFCB) __naked {
     aFCB;
     __asm
     ld      c,#0x12
-    jp      _pc1600_fileCall
+    jp      __sdkFileCall
     __endasm;
 }
 #endif
@@ -76,7 +76,7 @@ UCHAR DELETE_FILE(BYTE *aFCB) __naked {
     aFCB;
     __asm
     ld      c,#0x13
-    jp      _pc1600_fileCall
+    jp      __sdkFileCall
     __endasm;
 }
 #endif
@@ -87,7 +87,7 @@ UCHAR SEQUENTIAL_RD(BYTE *aFCB) __naked {
     aFCB;
     __asm
     ld      c,#0x14
-    jp      _pc1600_fileCall
+    jp      __sdkFileCall
     __endasm;
 }
 #endif
@@ -98,7 +98,7 @@ UCHAR SEQUENTIAL_WR(BYTE *aFCB) __naked {
     aFCB;
     __asm
     ld      c,#0x15
-    jp      _pc1600_fileCall
+    jp      __sdkFileCall
     __endasm;
 }
 #endif
@@ -109,7 +109,7 @@ UCHAR CREATE_FILE(BYTE *aFCB) __naked {
     aFCB;
     __asm
     ld      c,#0x16
-    jp      _pc1600_fileCall
+    jp      __sdkFileCall
     __endasm;
 }
 #endif
@@ -120,7 +120,7 @@ UCHAR RENAME_FILE(BYTE *aFCB) __naked {
     aFCB;
     __asm
     ld      c,#0x17
-    jp      _pc1600_fileCall
+    jp      __sdkFileCall
     __endasm;
 }
 #endif
@@ -131,7 +131,7 @@ UCHAR SET_DMA(void *aAddr) __naked {
     aAddr;
     __asm
     ld      c,#0x1A
-    jp      _pc1600_fileCall
+    jp      __sdkFileCall
     __endasm;
 }
 #endif
@@ -144,7 +144,7 @@ UCHAR GET_ALLOC(BYTE *aFCB, FileAlloc *aAlloc) __naked {
     __asm
     push    de                  ; aAlloc
     ld      c,#0x1B
-    call    _pc1600_fileCall
+    call    __sdkFileCall
     ex      (sp),hl             ; HL = aAlloc, free clusters on the stack
     ld      (hl),e
     inc     hl
@@ -167,7 +167,7 @@ UCHAR SET_ATTRB(BYTE *aFCB) __naked {
     aFCB;
     __asm
     ld      c,#0x1E
-    jp      _pc1600_fileCall
+    jp      __sdkFileCall
     __endasm;
 }
 #endif
@@ -180,7 +180,7 @@ UCHAR GET_LENGTH(BYTE *aFCB, ULONG32 *aLength) __naked {
     __asm
     push    de                  ; aLength
     ld      c,#0x23
-    call    _pc1600_fileCall
+    call    __sdkFileCall
     ex      (sp),hl             ; HL = aLength, low word on the stack
     pop     bc
     ld      (hl),c

@@ -6,17 +6,22 @@ C development kit for the SHARP PC-1600 with SDCC 4.2.0 for Z80.
 
 | Path | Content |
 |------|---------|
-| `include/PC1600.h` | Includes the complete API |
-| `include/types.h` | Types, constants and macros, used by both layers |
+| `include/PC1600.h` | Includes the complete API without the engines |
+| `include/types.h` | Types, constants and macros, used by all layers |
 | `include/rom/` | ROM layer: `entry`, `sysram`, `ports`, `keys`, `memmap`, one header per module |
 | `include/util/` | Util layer: one header per module |
+| `include/game/` | Game layer: one header per module |
+| `include/engine2d/` | Engine2d layer: `engine.h` and one header per building block, included by the game itself |
 | `src/rom/` | ROM layer: `display`, `graphics`, `keyboard`, `memory`, `file`, `ramdisk`, `timer`, `beep`, `serial`, `bankcall`, `power` |
-| `src/util/` | Util layer: `console`, `input`, `system`, `memory`, `file`, `format`, `lcd`, `timer` |
+| `src/util/` | Util layer: `console`, `input`, `system`, `memory`, `file`, `format`, `lcd`, `timer`, `gamepad`, `controls`, `sound`, `random` |
+| `src/game/` | Game layer: `sprite`, `scrollring`, `tilemap`, `frame` |
+| `src/engine2d/` | Engine2d layer: `engine`, building blocks `breakable`, `edges`, `spawning`, `motion`, `bouncing` |
+| `docs/` | How to use the SDK: `input.md` for keys, gamepad and controls, `game-controls.md` for the layout of keys and buttons in a game, `game.md` for the building blocks of games, `engine2d.md` for the engine |
 | `crt/crt0.s` | Startup code, not part of the library |
 | `tools/makePC1600.c` | Host tool, turns `.ihx` into a PC-1600 `.BIN` |
 | `mk/pc1600.mk` | Build rules for projects |
 
-`make` builds `build/libpc1600.lib`, `build/crt0.rel` and `build/makePC1600`. Both layers go into this
+`make` builds `build/libpc1600.lib`, `build/crt0.rel` and `build/makePC1600`. All layers go into this
 one archive, one object per function, so a program links only the functions it uses. See
 [Link granularity](#link-granularity).
 
@@ -26,17 +31,21 @@ one archive, one object per function, so a program links only the functions it u
 |-------|---------|-------|
 | ROM | One wrapper per ROM routine, embedded assembler, no logic of its own | As in the ROM: `KEYDIRECT` |
 | Util | C on top of the ROM layer, assembler only with a reason | `sdk` plus CamelCase: `sdkWaitKeyPress` |
+| Game | Building blocks of games on top of the util layer | As util: `sdkDrawSprite` |
+| Engine2d | An engine for realtime games in 2D on top of the game layer | As util, what the game supplies: `gameDraw` |
 
-Layers follow the topic and the dependencies, never the language of the code. Further layers by topic,
-e.g. graphics, come when a program needs them.
+Layers follow the topic and the dependencies, never the language of the code. Each layer has a
+directory of its own in `include/`, `src/` and `test/`. A layer uses the layers below it, never one above.
+Further layers by topic come when a program needs them.
 
-Rules for both layers:
+Rules for all layers:
 
 - Code specific to one project stays in that project. It moves here when it is clearly general. A
   second project that needs it is a good sign, not a condition.
 - The SDK depends on no project, not even in a comment or a document: no project names, paths or
   references to a project's design. Projects depend on the SDK, never the other way round. Reasons from
-  a project go into the SDK in its own words.
+  a project go into the SDK in its own words. Hardware that a function needs is named, such as a bus
+  extension module.
 
 ### ROM layer
 
@@ -104,6 +113,8 @@ Scope:
   measurement shows the gain in size or speed. The comment of the function gives the reason
   (`// Assembler: …`).
 - No two util functions do the same.
+- Input has several ways, for text, menus and games: [`docs/input.md`](docs/input.md) tells which is for what and how
+  their names are formed. Typed input calls `KEYGET` directly, there is no util wrapper for it.
 - No `printf`, `sprintf` or `puts`: `printf_large` of SDCC alone costs 2818 bytes. Numbers are
   formatted by the `sdk…To…` functions. From the C library only small functions that link one by one,
   such as `memcpy`, `memset` and `strchr` of `<string.h>`.
@@ -148,12 +159,21 @@ Design:
 Names:
 
 - Util functions carry the prefix `sdk`. Only `putchar` keeps its name, as `<stdio.h>` requires it.
-  Macros, constants and types need no prefix.
+  A macro that acts like a function carries `SDK_`: in capitals alone it would look like a ROM
+  wrapper. Constants, macros that give a value, types and the basic macros of `types.h` need no
+  prefix.
+- C has no namespaces, so a name carries its scope: functions and types name the thing they deal
+  with, also where the module makes it obvious. `sdkWaitKeyRelease`, not `sdkWaitRelease`,
+  `FileAlloc`, not `Alloc`.
 - Util names use `Get` and `Read` as the ROM mostly does: `Get` takes the next item from a buffer or
   stream and consumes it (`KEYGET`), `Read` returns a state, memory or a dot and changes nothing, its
   counterpart is `Set` (`KEYSTATREAD`, `KEYSTATSET`). ROM wrappers keep their ROM names, even where
   these differ (`GET_ALLOC`, `SEQUENTIAL_RD`). `Read` marks a query of a state
   (`sdkReadAvailableBytes`). A result computed from the arguments alone gets no `Read`.
+- `Wait` returns when something happens or after a time limit (`sdkWaitInput`), a question to the user waits as
+  well (`sdkAskYesNo`). `Get` and `Read` of the util layer return at once, `Get` with a value for "none"
+  (`sdkGetKeyDown`). `Poll` reads devices, adds what it finds to variables of the SDK and has no result
+  (`sdkPollControls`).
 - A query with a `BOOL` result is named `Is<Condition>` (`sdkIsDirectMode`, `sdkIsWritableRAM`).
 - Output follows the ROM as well: `Print` for text on the LCD (`PRT`: `PRTANK`, `PRTASTR`), `Out` for a
   device (`OUT`: `SOUT`, `BOUT`).
@@ -174,8 +194,33 @@ Structure:
 - Modules group functions by topic. Their size does not matter, the linker takes single functions, see
   [Link granularity](#link-granularity). A module without a topic of its own is split.
 - A util module may share its name with the ROM module it builds on (`util/file` on `rom/file`). Util
-  headers therefore use the guard `__pc1600_util_<module>_included`, and objects are built per layer
+  headers therefore use the guard `__sdk_util_<module>_included`, and objects are built per layer
   as `build/<layer>/<module>/<name>.rel`.
+
+### Game layer
+
+- Util deals with the machine: screen output, sound, input, clock. The game layer deals with the concepts of games,
+  such as sprites and scrolling worlds. What a program without a game would use as well belongs into util.
+- [`docs/game.md`](docs/game.md) shows which block is for what and how they work together.
+- All rules of the util layer hold here too, also the names. The guard of a header is
+  `__sdk_game_<module>_included`.
+- Building blocks, not rules of a game: no main loop, no animation, no decision what happens after a collision.
+- A function that draws gets the screen buffer as its first parameter. The buffer belongs to the program, the
+  layer keeps no pointer to it between two calls.
+
+### Engine2d layer
+
+An engine takes the main loop and calls the game. There can be several, for worlds and views of different kinds. Each
+gets a layer of its own, named after its kind, and a game uses at most one. So an engine is not part of `PC1600.h`, and
+its types carry plain names such as `Object`.
+
+`engine2d` is for realtime games with freely moving objects. [`docs/engine2d.md`](docs/engine2d.md) explains what it is for,
+how it works and how to extend it. Read it before you use or change the engine.
+
+- The rules of the game layer hold here too, except that of the main loop. The guard of a header is
+  `__sdk_engine2d_<module>_included`.
+- What the game supplies carries the prefix `game` (`gameUpdate`, `gameGroups`). The linker connects it, an engine takes
+  no function pointers for it.
 
 ## Link granularity
 
@@ -192,38 +237,12 @@ Rules:
 - Static helpers, data and state used by one function only go into the guard of that function and stay
   `static`: `copyField` in `L_sdkPathToFcb`, `clipPos` in `L_putchar`.
 - What several functions share becomes an internal object with a guard of its own. Its symbols carry the
-  prefix `pc1600_` and are declared at the top of the module, not in a header: `pc1600_fileCall`,
-  `pc1600_comEnable` with its variables.
+  prefix `_sdk`, the usual mark for internal names in C, and are declared at the top of the module, not in
+  a header: `_sdkFileCall`, `_sdkComEnable` with its variables. In assembler SDCC adds its own `_`, there
+  it is `__sdkFileCall`.
 - Nothing but `#include`, `#define`, declarations and comments outside the guards. The build checks this:
   the module compiled without a guard must be empty, and each object must define the symbol its guard
   names.
-
-## Key input
-
-| | `KEYGET` | `sdkWaitKeyPress`, `sdkAskYesNo` | `KEYDIRECT`, `sdkGetKeyDown`, `sdkWaitKeyDown` |
-|---|---|---|---|
-| Question | What was typed? | Which key is pressed now? | Which key is held, which went down? |
-| Source | Key buffer | Key scan, clears the key buffer | Key scan, clears the key buffer |
-| Type ahead | Kept | Lost | Lost |
-| Key down before the call | – | Does not count | Counts once all keys were up before (`sdkGetKeyDown`, `sdkWaitKeyDown`) |
-| SHIFT, SML, KBII | Converted | Not converted | Not converted |
-| Waiting | About 10 minutes, then timeout and auto power-off | No limit | None, or up to 255 ticks (`sdkWaitKeyDown`) |
-| Use for | Text, menus | Confirmations | Games: `KEYDIRECT` for held keys, the others for keys that go down |
-
-Rules:
-
-- Use one of them per dialog: `KEYDIRECT` clears what `KEYGET` would read.
-- Confirmations run on `KEYDIRECT`, so a key typed ahead cannot answer them.
-- `sdkAskYesNo` returns `ANSWER_YES`, `ANSWER_NO` or `ANSWER_BREAK`. The caller decides what BREAK means.
-- `sdkWaitKeyRelease` clears the BREAK latch, so a BREAK pressed before a question cannot answer it.
-- `sdkWaitKeyPress` and `sdkAskYesNo` act on key down, so the program reacts at once. They wait for the
-  release first, so a key held from before, such as the answer to the last question, cannot answer.
-- The util functions on `KEYDIRECT` share one state, whether all keys were up since the last key
-  they returned. They can be mixed: a key counts once, whichever of them returned it.
-- `sdkWaitKeyDown` counts its time in `sdkTicks`, so `sdkStartTicks` must run first.
-- Call `sdkWaitKeyRelease` where control leaves these functions: before the program returns to BASIC
-  and before `KEYGET`. A key or a BREAK latch left over would reach them.
-- Typed input calls `KEYGET` directly, there is no util wrapper for it.
 
 ## Use in a project
 
@@ -244,8 +263,8 @@ in C), then copies the initializers.
 
 Optional before the include: `BUILD` (folder of the objects, default `build`), `CFLAGS` (further
 compiler options) and `AUTOSTART` (any value: the header gets `CODE_LOC` as auto-start address, so
-`BLOAD` starts the program and `CALL` is needed only for a restart). Variants of a program from one source each take their own `BUILD`, their
-`CFLAGS` (e.g. `-DNAME`) and their `CODE_LOC` and `DATA_LOC`.
+`BLOAD` starts the program and `CALL` is needed only for a restart). Variants of a program from one
+source each take their own `BUILD`, their `CFLAGS` (e.g. `-DNAME`) and their `CODE_LOC` and `DATA_LOC`.
 
 ## Tests
 

@@ -16,7 +16,7 @@ def test_mode_opens_the_zoom_and_the_door_blinks(game):
 
 
 def test_zoom_scrolls_4_lines_up_to_the_map_edges(game):
-    keys(game, LEVEL_1 + " space")
+    keys(game, LEVEL_1 + " enter")
     level = Level(2)                    # 11 lines: top 0 or 3
     assert level.zoom_top() == 3
 

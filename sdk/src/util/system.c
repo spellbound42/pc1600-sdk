@@ -15,12 +15,12 @@ BOOL sdkIsDirectMode(void) {
 
 #ifdef L_sdkReadAvailableRAM
 // Assembler: the label needs it, and C with inline assembler gets a frame with IX, about 40
-// instead of 18 bytes. The label pc1600_dataEnd marks the end of the data: crt0 orders the area
+// instead of 18 bytes. The label _sdkDataEnd marks the end of the data: crt0 orders the area
 // _HEAP behind all data areas.
 USHORT16 sdkReadAvailableRAM(BYTE **aStart) __naked {
     aStart;
     __asm
-    ld      de, #_pc1600_dataEnd
+    ld      de, #__sdkDataEnd
     ld      (hl), e                 ; HL = aStart
     inc     hl
     ld      (hl), d
@@ -32,7 +32,7 @@ USHORT16 sdkReadAvailableRAM(BYTE **aStart) __naked {
     ld      de, #0                  ; the data reach PTRG
     ret
     .area   _HEAP
-_pc1600_dataEnd::
+__sdkDataEnd::
     .area   _CODE
     __endasm;
 }

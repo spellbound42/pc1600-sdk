@@ -3,8 +3,8 @@
 ;  (c) spellbound
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_entry_included
-#define __pc1600_entry_included
+#ifndef __sdk_entry_included
+#define __sdk_entry_included
 
 #define ROM_APO         0x0005  // auto power-off [SH]
 #define ROM_JPHLA       0x001B  // jump to HL in bank A [SH]

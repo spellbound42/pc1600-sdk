@@ -6,8 +6,8 @@
 ;  entry #3,&4008 does not work. See docs/curated/iocs-files.md.
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_ramdisk_included
-#define __pc1600_ramdisk_included
+#ifndef __sdk_ramdisk_included
+#define __sdk_ramdisk_included
 
 #include "../types.h"
 

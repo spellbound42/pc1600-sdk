@@ -96,13 +96,16 @@ SH B6 p.22. Read bits in port `&37`, 0 = pressed. Strobes 0–7 use `&1C`/`&1E`,
 | 5 | SPACE | V | R | `#` | F | P | Pf_L | `=` |
 | 4 | RCL | C | E | `"` | D | `/` | `*` | `+` |
 | 3 | ENTER | `(` | I | `&` | K | O | L | `)` |
-| 2 | 0 | M | U | X `[OCR?]` | J | 7 | 4 | 1 |
+| 2 | 0 | M | U | `%` | J | 7 | 4 | 1 |
 | 1 | D_Pf | X | W | `!` | S | OFF | `-` | `.` |
 | 0 | Pf_O | N | Y | SHIFT | H | 8 | 5 | 2 |
 
 To read a row, set the bit in the direction port `&1C` or `&1D` and write its complement to
 `&1E` or `&1F`. Reset the direction bit afterwards. No key interrupt may occur meanwhile: use
 `DI` or set `b0` of `&F079`.
+
+`[ROM]` Strobe 2 `b4` is `%` (F5), unclear in the SH scan: the key code table at `#6,&94FB` gives
+`&15` there.
 
 `KEYSTRB` shifts strobe 8 one bit to the left. `b0` then holds the ON key (TR p.33, SH p.23).
 

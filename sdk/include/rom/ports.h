@@ -8,8 +8,8 @@
 ;  Writing a wrong value to &30-&3D stops the PC-1600 (TR 7.1.1 p.214).
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_ports_included
-#define __pc1600_ports_included
+#ifndef __sdk_ports_included
+#define __sdk_ports_included
 
 // --- &10-&1F: LH-5810 compatible port [SH] SH E6 p.94 ---
 

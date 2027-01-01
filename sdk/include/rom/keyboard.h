@@ -3,8 +3,8 @@
 ;  (c) spellbound
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_keyboard_included
-#define __pc1600_keyboard_included
+#ifndef __sdk_keyboard_included
+#define __sdk_keyboard_included
 
 #include "../types.h"
 
@@ -41,6 +41,78 @@ UCHAR CURUDCHK(void);
 // Reads one row of the key matrix, aStrobe 0-8. Result bits 0 = pressed. For strobe 8
 // the bits are shifted left by one, b0 is the ON key.
 UCHAR KEYSTRB(UCHAR aStrobe);
+
+// Keys in the matrix, for KEYSTRB: strobe and bit as two values, e.g. for the fields of a table.
+// Named as the key codes KEY_. Unlike KEYDIRECT, KEYSTRB sees several keys at once.
+// [ROM] From the key code table #6,&94FB, which starts with the ON key, then strobes 8 to 0.
+#define KEYMTX_0           2, 0x80
+#define KEYMTX_1           2, 0x01
+#define KEYMTX_2           0, 0x01
+#define KEYMTX_3           7, 0x01
+#define KEYMTX_4           2, 0x02
+#define KEYMTX_5           0, 0x02
+#define KEYMTX_6           7, 0x02
+#define KEYMTX_7           2, 0x04
+#define KEYMTX_8           0, 0x04
+#define KEYMTX_9           7, 0x04
+#define KEYMTX_A           6, 0x08
+#define KEYMTX_B           7, 0x40
+#define KEYMTX_C           4, 0x40
+#define KEYMTX_D           4, 0x08
+#define KEYMTX_E           4, 0x20
+#define KEYMTX_F           5, 0x08
+#define KEYMTX_G           7, 0x08
+#define KEYMTX_H           0, 0x08
+#define KEYMTX_I           3, 0x20
+#define KEYMTX_J           2, 0x08
+#define KEYMTX_K           3, 0x08
+#define KEYMTX_L           3, 0x02
+#define KEYMTX_M           2, 0x40
+#define KEYMTX_N           0, 0x40
+#define KEYMTX_O           3, 0x04
+#define KEYMTX_P           5, 0x04
+#define KEYMTX_Q           6, 0x20
+#define KEYMTX_R           5, 0x20
+#define KEYMTX_S           1, 0x08
+#define KEYMTX_T           7, 0x20
+#define KEYMTX_U           2, 0x20
+#define KEYMTX_V           5, 0x40
+#define KEYMTX_W           1, 0x20
+#define KEYMTX_X           1, 0x40
+#define KEYMTX_Y           0, 0x20
+#define KEYMTX_Z           6, 0x40
+#define KEYMTX_DOT         1, 0x01
+#define KEYMTX_PLUS        4, 0x01
+#define KEYMTX_MINUS       1, 0x02
+#define KEYMTX_MULT        4, 0x02
+#define KEYMTX_DIV         4, 0x04
+#define KEYMTX_EQU         5, 0x01
+#define KEYMTX_LBRKT       3, 0x40
+#define KEYMTX_RBRKT       3, 0x01
+#define KEYMTX_SPACE       5, 0x80
+#define KEYMTX_ENTER       3, 0x80
+#define KEYMTX_LEFT        5, 0x02
+#define KEYMTX_RIGHT       6, 0x01
+#define KEYMTX_UP          0, 0x80
+#define KEYMTX_DOWN        7, 0x80
+#define KEYMTX_UPDN        1, 0x80         // up/down arrow key
+#define KEYMTX_F1          1, 0x10
+#define KEYMTX_F2          4, 0x10
+#define KEYMTX_F3          5, 0x10
+#define KEYMTX_F4          7, 0x10
+#define KEYMTX_F5          2, 0x10
+#define KEYMTX_F6          3, 0x10
+#define KEYMTX_BS          8, 0x08
+#define KEYMTX_CL          6, 0x04
+#define KEYMTX_MODE        6, 0x02
+#define KEYMTX_DEF         6, 0x10
+#define KEYMTX_RCL         4, 0x80
+#define KEYMTX_SHIFT       0, 0x10
+#define KEYMTX_SML         6, 0x80
+#define KEYMTX_KBII        8, 0x04
+#define KEYMTX_CTRL        8, 0x02
+#define KEYMTX_OFF         1, 0x04         // pressing it turns the computer off as usual
+#define KEYMTX_BREAK       8, 0x01         // the ON key, also together with other keys
 
 #define KEYAUX_MAIN     0x00    // KEYAUX source: main keyboard
 #define KEYAUX_RS232C   0x02    // KEYAUX source: RS-232C

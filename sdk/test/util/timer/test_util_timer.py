@@ -32,7 +32,7 @@ def test_start_sets_the_vector(agent):
     mask, bank, addr = vector(agent)
     assert mask & ON
     assert bank == 0xC0                       # bank 0, USRINT_ACTIVE
-    assert int.from_bytes(addr, "little") == agent.address("pc1600_tick")
+    assert int.from_bytes(addr, "little") == agent.address("_sdkTick")
 
 
 @pytest.mark.parametrize("mask", [0x00, 0x05, 0x85])
@@ -66,3 +66,36 @@ def test_restart_counts_on(agent):
     agent.call("sdkStartTicks")
     agent.idle(0.25)
     assert ticks(agent) > stopped
+
+
+# ── frames ─────────────────────────────────────────────────────────────
+
+def frame_ticks(agent):
+    return agent.call("sdkReadFrameTicks").ret_byte
+
+
+def test_frame_counts_the_ticks_since_its_begin(agent):
+    agent.call("sdkStartTicks")
+    agent.idle(0.3)                           # ticks before the frame do not count
+    agent.call("sdkStartFrame")
+    assert frame_ticks(agent) <= 1
+    agent.idle(0.5)
+    assert 31 <= frame_ticks(agent) <= 34
+
+
+def test_next_frame_begins_at_zero(agent):
+    agent.call("sdkStartTicks")
+    agent.call("sdkStartFrame")
+    agent.idle(0.3)
+    agent.call("sdkStartFrame")
+    assert frame_ticks(agent) <= 1
+
+
+@pytest.mark.parametrize("start,now,expected", [(10, 10, 0), (10, 16, 6), (250, 4, 10), (1, 0, 255)])
+def test_frame_ticks_across_the_wrap(agent, start, now, expected):
+    """The ticks do not run: sdkTicks is set by hand."""
+    agent.poke(agent.address("sdkTicks"), bytes([start]))
+    agent.call("sdkStartFrame")
+    agent.poke(agent.address("sdkTicks"), bytes([now]))
+    assert frame_ticks(agent) == expected
+    assert ticks(agent) == now                # reading changes nothing

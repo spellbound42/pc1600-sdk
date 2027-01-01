@@ -29,7 +29,7 @@ def available(agent, ptrg=None):
 def test_available_ram_up_to_ptrg(agent):
     ptrg = int.from_bytes(agent.peek(PTRG, 2), "little")
     size, start = available(agent)
-    assert start == agent.address("pc1600_dataEnd")
+    assert start == agent.address("_sdkDataEnd")
     assert start > agent.buf_address            # behind the data of the stub
     assert start + size == ptrg
 

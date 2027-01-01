@@ -11,7 +11,9 @@ HOSTCC   = gcc
 
 BUILD    = build
 ROM      = display graphics keyboard memory file ramdisk timer beep serial bankcall power
-UTIL     = console input system memory file format lcd timer
+UTIL     = console input system memory file format lcd timer gamepad controls sound random
+GAME     = sprite scrollring tilemap frame
+ENGINE2D = engine breakable edges spawning motion bouncing
 HEADERS  = $(wildcard include/*.h include/*/*.h)
 OBJECTS  =
 CHECKS   =
@@ -35,6 +37,8 @@ endef
 
 $(foreach m,$(ROM),$(eval $(call module,rom,$(m))))
 $(foreach m,$(UTIL),$(eval $(call module,util,$(m))))
+$(foreach m,$(GAME),$(eval $(call module,game,$(m))))
+$(foreach m,$(ENGINE2D),$(eval $(call module,engine2d,$(m))))
 
 $(BUILD)/libpc1600.lib: $(OBJECTS) $(CHECKS)
 	rm -f $@

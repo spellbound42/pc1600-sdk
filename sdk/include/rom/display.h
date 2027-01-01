@@ -7,8 +7,8 @@
 ;  X 0-25, Y 0-3. The routines display on one line only.
 --------------------------------------------------------------------------*/
 
-#ifndef __pc1600_display_included
-#define __pc1600_display_included
+#ifndef __sdk_display_included
+#define __sdk_display_included
 
 #include "../types.h"
 

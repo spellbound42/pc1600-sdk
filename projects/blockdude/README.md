@@ -5,7 +5,7 @@ The player carries blocks to build steps and reaches the door of each of the 15 
 
 ## Use
 
-The manual describes the rules, the screens and the keys: [English](docs/blockdude.pdf),
+The manual describes the rules, the screens, the keys and the gamepad on a MEP r4: [English](docs/blockdude.pdf),
 [German](docs/blockdude_DE.pdf).
 
 ## Build and test

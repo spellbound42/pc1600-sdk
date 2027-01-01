@@ -1,6 +1,6 @@
 # fbrowse — Requirements
 
-What FB does. How it works is in `architecture.md`, code, build and tests in `implementation.md`.
+What FB does. How it works is in `architecture.md`, build and tests in `README.md`.
 The IDs serve references within these documents.
 
 ## Goal
