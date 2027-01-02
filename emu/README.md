@@ -26,8 +26,8 @@ export CALCU="$PWD/emu/src/build/tools/library/harness/cli/calcu"
 The dev container installs the packages and sets `CALCU`, there only `emu/build.sh` is left. `build.sh` needs
 git, curl, g++, cmake, ninja and network for the first build.
 
-To update, change `VERSION` and `requirements.txt` together, rebuild the container and run `build.sh` again. The
-driver refuses an emulator that does not fit.
+To update, change `VERSION` and run `build.sh` again. The driver works with every emulator that speaks its harness
+protocol and says which side to update if not. After a change of `requirements.txt` rebuild the container.
 
 ## Rules
 

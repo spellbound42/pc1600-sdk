@@ -2,7 +2,8 @@
 # Builds the Calc-U-1600 harness program calcu from the calc-u release tag in VERSION.
 # Usage: emu/build.sh
 # Rerun after a change of VERSION. Needs git, curl, g++, cmake, ninja and network
-# (github.com, raw.githubusercontent.com, release-assets.githubusercontent.com) for the first build.
+# (github.com, api.github.com, raw.githubusercontent.com, release-assets.githubusercontent.com) for the
+# first build.
 set -eu
 
 EMU=$(cd "$(dirname "$0")" && pwd)
